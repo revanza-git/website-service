@@ -1,0 +1,225 @@
+---
+import Button from "../../components/button.astro";
+import PricingCard from "../../components/PricingCard.astro";
+import Layout from "../../layouts/main.astro";
+
+const locale: 'en' | 'id' = 'id';
+---
+
+<Layout title="Layanan Automasi Data AI & Paket Power BI - Jakarta" description="Pilih dari paket Starter (Rp 10-15M), Growth (Rp 25-35M), atau Enterprise (Rp 50-90M) untuk automasi Power BI. Termasuk proses, FAQ, syarat pembayaran & SLA untuk bisnis Jakarta.">
+  <main id="main-content">
+  <div class="relative z-20 w-full max-w-6xl mx-auto mt-16 px-7 md:mt-24 lg:mt-32 xl:px-0">
+    
+    <!-- Hero -->
+    <div class="text-center mb-16">
+      <h1 class="mb-6 text-4xl font-bold leading-tight md:text-5xl dark:text-white">
+        Layanan & Harga
+      </h1>
+      <p class="text-lg text-neutral-600 dark:text-neutral-400 max-w-3xl mx-auto">
+        Transformasikan kekacauan data Anda menjadi insight otomatis dengan paket terbukti yang dirancang untuk bisnis Jakarta.
+      </p>
+    </div>
+
+    <!-- Service Packages -->
+    <div class="mb-24">
+      <h2 class="text-3xl font-bold text-center mb-12 dark:text-white">Pilih Paket Anda</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <PricingCard 
+          title="Paket Starter"
+          price="Rp 10–15M"
+          subtitle="Sempurna untuk bisnis kecil hingga menengah yang memulai perjalanan data mereka"
+          bullets={[
+            "Migrasi Excel ke Power BI",
+            "Setup dashboard dasar (3-5 laporan)",
+            "Pembersihan & transformasi data",
+            "Setup automasi dasar", 
+            "Pengiriman 2 minggu",
+            "1 minggu dukungan pasca-peluncuran"
+          ]}
+          ctaLabel="Audit Gratis"
+          ctaHref="/id/contact"
+          locale={locale}
+        />
+        
+        <PricingCard 
+          title="Paket Growth"
+          price="Rp 25–35M"
+          subtitle="Untuk enterprise yang berkembang siap untuk skalabilitas"
+          bullets={[
+            "Dashboard multi-sumber tingkat lanjut",
+            "Setup pipeline data otomatis",
+            "Integrasi data real-time",
+            "Pelacakan KPI kustom",
+            "Training tim (4 jam)",
+            "Pengiriman 3 minggu",
+            "2 minggu optimasi"
+          ]}
+          ctaLabel="Jadwalkan Diskusi"
+          ctaHref="/id/contact"
+          highlight={true}
+          badge="Paling Populer"
+          locale={locale}
+        />
+        
+        <PricingCard 
+          title="Paket Enterprise"
+          subtitle="Transformasi digital lengkap"
+          custom={true}
+          bullets={[
+            "Suite automasi penuh",
+            "Analitik tingkat lanjut & insight AI",
+            "Integrasi kustom",
+            "Setup keamanan & kepatuhan",
+            "Program training komprehensif",
+            "Pengiriman 4-6 minggu",
+            "1 bulan dukungan berkelanjutan"
+          ]}
+          ctaLabel="Minta Penawaran Kustom"
+          ctaHref="/id/contact?plan=enterprise&ref=pricing"
+          footnote="Harga final setelah diskusi 20 menit."
+          locale={locale}
+        />
+        
+        <PricingCard 
+          title="Ops Care"
+          price="Rp 3–8M/bulan"
+          subtitle="Pemeliharaan & optimasi berkelanjutan"
+          bullets={[
+            "Optimasi performa bulanan",
+            "Monitoring proaktif",
+            "Resolusi masalah (SLA 4 jam)",
+            "Update & pemeliharaan sistem",
+            "Panggilan strategi bulanan",
+            "Dukungan prioritas"
+          ]}
+          ctaLabel="Mulai Ops Care"
+          ctaHref="/id/contact"
+          locale={locale}
+        />
+      </div>
+      
+      <p class="mt-8 text-center text-xs text-neutral-400 max-w-4xl mx-auto">
+        Paket Enterprise bergantung pada ruang lingkup. Faktor harga: jumlah sumber data, halaman/KPI, frekuensi refresh, keamanan (RLS/VPN), integrasi (SAP/ERP/API), pembersihan data.
+      </p>
+    </div>
+
+    <!-- Process -->
+    <div class="mb-24">
+      <h2 class="text-3xl font-bold text-center mb-12 dark:text-white">Proses Terbukti Kami</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center text-2xl font-bold text-blue-600 dark:text-blue-400">
+            1
+          </div>
+          <h3 class="text-xl font-semibold mb-2 dark:text-white">Audit & Analisis</h3>
+          <p class="text-neutral-600 dark:text-neutral-400">Mendalami proses pelaporan dan titik sakit Anda saat ini.</p>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center text-2xl font-bold text-blue-600 dark:text-blue-400">
+            2
+          </div>
+          <h3 class="text-xl font-semibold mb-2 dark:text-white">Desain & Perencanaan</h3>
+          <p class="text-neutral-600 dark:text-neutral-400">Membuat blueprint detail untuk sistem pelaporan otomatis Anda.</p>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center text-2xl font-bold text-blue-600 dark:text-blue-400">
+            3
+          </div>
+          <h3 class="text-xl font-semibold mb-2 dark:text-white">Bangun & Deploy</h3>
+          <p class="text-neutral-600 dark:text-neutral-400">Mengembangkan dan mengimplementasikan solusi Power BI kustom Anda.</p>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center text-2xl font-bold text-blue-600 dark:text-blue-400">
+            4
+          </div>
+          <h3 class="text-xl font-semibold mb-2 dark:text-white">Training & Optimasi</h3>
+          <p class="text-neutral-600 dark:text-neutral-400">Training tim dan optimasi berkelanjutan untuk ROI maksimum.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="mb-24">
+      <h2 class="text-3xl font-bold text-center mb-12 dark:text-white">Pertanyaan yang Sering Diajukan</h2>
+      
+      <div class="max-w-4xl mx-auto space-y-6">
+        <div class="p-6 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900">
+          <h3 class="text-lg font-semibold mb-2 dark:text-white">Berapa lama waktu implementasi?</h3>
+          <p class="text-neutral-600 dark:text-neutral-400">Starter: 2 minggu, Growth: 3 minggu, Enterprise: 4-6 minggu. Semua paket termasuk dukungan pasca-peluncuran.</p>
+        </div>
+        
+        <div class="p-6 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900">
+          <h3 class="text-lg font-semibold mb-2 dark:text-white">Apakah Anda bekerja dengan setup Power BI yang sudah ada?</h3>
+          <p class="text-neutral-600 dark:text-neutral-400">Ya, kami dapat meningkatkan dan mengoptimalkan lingkungan Power BI Anda saat ini atau bermigrasi dari platform lain.</p>
+        </div>
+        
+        <div class="p-6 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900">
+          <h3 class="text-lg font-semibold mb-2 dark:text-white">Apa yang termasuk dalam audit gratis?</h3>
+          <p class="text-neutral-600 dark:text-neutral-400">Penilaian 10 poin dari pelaporan Anda saat ini, peluang penghematan waktu, dan roadmap kustom untuk automasi.</p>
+        </div>
+        
+        <div class="p-6 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900">
+          <h3 class="text-lg font-semibold mb-2 dark:text-white">Apakah Anda menyediakan training?</h3>
+          <p class="text-neutral-600 dark:text-neutral-400">Ya, semua paket termasuk training tim. Paket Growth dan Enterprise termasuk program training komprehensif.</p>
+        </div>
+        
+        <div class="p-6 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900">
+          <h3 class="text-lg font-semibold mb-2 dark:text-white">Bagaimana jika data kami terlalu berantakan/kompleks?</h3>
+          <p class="text-neutral-600 dark:text-neutral-400">Saya spesialis dalam mengurai data kompleks. 80% proyek saya dimulai dengan sistem legacy yang "mustahil". Audit gratis akan menunjukkan persis apa yang mungkin.</p>
+        </div>
+        
+        <div class="p-6 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900">
+          <h3 class="text-lg font-semibold mb-2 dark:text-white">Apakah ini layak investasi vs merekrut internal?</h3>
+          <p class="text-neutral-600 dark:text-neutral-400">Developer Power BI senior berharga Rp 200M+/tahun plus 6 bulan waktu ramp. Paket Enterprise kami memberikan hasil segera dengan biaya kurang dari 6 bulan gaji tersebut.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Terms & SLAs -->
+    <div class="mb-24">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <!-- Payment Terms -->
+        <div>
+          <h2 class="text-2xl font-bold mb-6 dark:text-white">Syarat Pembayaran</h2>
+          <div class="space-y-4 text-neutral-600 dark:text-neutral-400">
+            <p><strong>Paket Proyek:</strong> 50% di muka, 50% saat pengiriman</p>
+            <p><strong>Ops Care:</strong> Tagihan bulanan, tanpa kontrak jangka panjang</p>
+            <p><strong>Metode Pembayaran:</strong> Transfer bank, invoice korporat tersedia</p>
+            <p><strong>Mata Uang:</strong> Rupiah Indonesia (IDR)</p>
+            <p><strong>Kebijakan Refund:</strong> 100% refund jika tidak puas setelah fase audit awal</p>
+          </div>
+        </div>
+        
+        <!-- SLAs -->
+        <div>
+          <h2 class="text-2xl font-bold mb-6 dark:text-white">Perjanjian Tingkat Layanan</h2>
+          <div class="space-y-4 text-neutral-600 dark:text-neutral-400">
+            <p><strong>Waktu Respons:</strong> 4 jam selama jam kerja</p>
+            <p><strong>Masalah Kritis:</strong> Respons 2 jam, resolusi hari yang sama</p>
+            <p><strong>Jaminan Uptime:</strong> 99,5% untuk sistem otomatis</p>
+            <p><strong>Keamanan Data:</strong> Enkripsi & kepatuhan tingkat enterprise</p>
+            <p><strong>Jam Dukungan:</strong> Sen-Jum 9AM-6PM WIB</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="text-center mb-16">
+      <h2 class="text-3xl font-bold mb-6 dark:text-white">Siap Transformasi Pelaporan Anda?</h2>
+      <p class="text-lg text-neutral-600 dark:text-neutral-400 mb-8 max-w-2xl mx-auto">
+        Mulai dengan audit gratis 10 poin untuk mengidentifikasi peluang penghematan waktu terbesar Anda.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <Button text="Audit Gratis 10 Poin" link="/id/contact" />
+        <Button text="Jadwalkan Diskusi 20 Menit" link="/id/contact" />
+      </div>
+    </div>
+  </div>
+  </main>
+</Layout>

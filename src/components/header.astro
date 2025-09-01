@@ -1,6 +1,7 @@
 ---
 import menus from "../collections/menu.json";
 import Logo from "../components/logo.astro";
+import LanguageSwitcher from "../components/LanguageSwitcher.astro";
 ---
 
 <!-- This is an invisible div with relative position so that it takes up the height of the menu (because menu is absolute/fixed) -->
@@ -72,6 +73,7 @@ import Logo from "../components/logo.astro";
           })
         }
       </div>
+      <LanguageSwitcher />
       <div
         id="darkToggle"
         class="relative flex items-center pl-6 ml-4 font-medium tracking-wide cursor-pointer text-neutral-800 group dark:text-white"

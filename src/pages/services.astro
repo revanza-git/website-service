@@ -2,6 +2,8 @@
 import Button from "../components/button.astro";
 import PricingCard from "../components/PricingCard.astro";
 import Layout from "../layouts/main.astro";
+
+const locale: 'en' | 'id' = 'en';
 ---
 
 <Layout title="AI Data Automation Services & Power BI Packages - Jakarta" description="Choose from Starter (Rp 10-15M), Growth (Rp 25-35M), or Enterprise (Rp 50-90M) Power BI automation packages. Includes process, FAQ, payment terms & SLAs for Jakarta businesses.">
@@ -26,8 +28,8 @@ import Layout from "../layouts/main.astro";
         <PricingCard 
           title="Starter Package"
           price="Rp 10–15M"
-          description="Perfect for small to medium businesses starting their data journey"
-          features={[
+          subtitle="Perfect for small to medium businesses starting their data journey"
+          bullets={[
             "Excel to Power BI migration",
             "Basic dashboard setup (3-5 reports)",
             "Data cleaning & transformation",
@@ -35,15 +37,16 @@ import Layout from "../layouts/main.astro";
             "2-week delivery",
             "1 week of post-launch support"
           ]}
-          cta="Get Free Audit"
-          ctaLink="/contact"
+          ctaLabel="Get Free Audit"
+          ctaHref="/contact"
+          locale={locale}
         />
         
         <PricingCard 
           title="Growth Package"
           price="Rp 25–35M"
-          description="For growing enterprises ready to scale"
-          features={[
+          subtitle="For growing enterprises ready to scale"
+          bullets={[
             "Advanced multi-source dashboards",
             "Automated data pipeline setup",
             "Real-time data integration",
@@ -52,16 +55,18 @@ import Layout from "../layouts/main.astro";
             "3-week delivery",
             "2 weeks of optimization"
           ]}
-          cta="Schedule Discussion"
-          ctaLink="/contact"
-          popular={true}
+          ctaLabel="Schedule Discussion"
+          ctaHref="/contact"
+          highlight={true}
+          badge="Most Popular"
+          locale={locale}
         />
         
         <PricingCard 
           title="Enterprise Package"
-          price="Rp 50–90M"
-          description="Complete digital transformation"
-          features={[
+          subtitle="Complete digital transformation"
+          custom={true}
+          bullets={[
             "Full automation suite",
             "Advanced analytics & AI insights",
             "Custom integrations",
@@ -70,15 +75,17 @@ import Layout from "../layouts/main.astro";
             "4-6 week delivery",
             "1 month of ongoing support"
           ]}
-          cta="Get Custom Quote"
-          ctaLink="/contact"
+          ctaLabel="Request Custom Quote"
+          ctaHref="/contact?plan=enterprise&ref=pricing"
+          footnote="Fixed after a 20-min discovery call."
+          locale={locale}
         />
         
         <PricingCard 
           title="Ops Care"
           price="Rp 3–8M/month"
-          description="Ongoing maintenance & optimization"
-          features={[
+          subtitle="Ongoing maintenance & optimization"
+          bullets={[
             "Monthly performance optimization",
             "Proactive monitoring",
             "Issue resolution (4-hour SLA)",
@@ -86,10 +93,15 @@ import Layout from "../layouts/main.astro";
             "Monthly strategy calls",
             "Priority support"
           ]}
-          cta="Start Ops Care"
-          ctaLink="/contact"
+          ctaLabel="Start Ops Care"
+          ctaHref="/contact"
+          locale={locale}
         />
       </div>
+      
+      <p class="mt-8 text-center text-xs text-neutral-400 max-w-4xl mx-auto">
+        Enterprise work is scope-dependent. Price drivers: data sources, pages/KPIs, refresh frequency, security (RLS/VPN), integrations (SAP/ERP/API), data cleanup.
+      </p>
     </div>
 
     <!-- Process -->

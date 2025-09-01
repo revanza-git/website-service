@@ -1,0 +1,27 @@
+---
+const { text, link, variant = "primary", size = "default" } = Astro.props;
+
+const baseClasses = "inline-flex items-center justify-center font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2";
+
+const variants: Record<string, string> = {
+  primary: "bg-blue-600 hover:bg-blue-700 text-white focus:ring-blue-500",
+  secondary: "bg-neutral-900 dark:bg-white dark:text-neutral-900 text-neutral-100 hover:bg-neutral-800 dark:hover:bg-neutral-100 focus:ring-neutral-500",
+  outline: "border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white dark:border-blue-400 dark:text-blue-400 dark:hover:bg-blue-400 dark:hover:text-neutral-900 focus:ring-blue-500"
+};
+
+const sizes: Record<string, string> = {
+  small: "px-4 py-2 text-sm rounded-lg",
+  default: "px-6 py-3 text-sm rounded-lg",
+  large: "px-8 py-4 text-base rounded-xl"
+};
+
+const classes = `${baseClasses} ${variants[variant] || variants.primary} ${sizes[size] || sizes.default}`;
+---
+
+<a
+  href={link}
+  class={classes}
+  role="button"
+>
+  {text}
+</a>

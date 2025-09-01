@@ -15,7 +15,7 @@ AI-Powered Data Automation & Power BI Dashboard services for Jakarta businesses.
 ### Service Packages:
 - **Starter Package**: Rp 10-15M (Excel to Power BI migration)
 - **Growth Package**: Rp 25-35M (Advanced automation & training)
-- **Enterprise Package**: Rp 50-90M (Complete transformation)
+- **Enterprise Package**: Scope-dependent custom quote (Complete transformation)
 - **Ops Care**: Rp 3-8M/month (Ongoing maintenance)
 
 ## 🚀 Tech Stack
@@ -98,7 +98,8 @@ Sanity Studio will be available at `http://localhost:3333`
 │   ├── components/     # Reusable UI components
 │   │   ├── button.astro         # CTA buttons
 │   │   ├── Badge.astro          # KPI badges
-│   │   ├── PricingCard.astro    # Service package cards
+│   │   ├── PricingCard.astro    # Service package cards with custom quote support
+│   │   ├── LanguageSwitcher.astro # EN/ID language toggle
 │   │   ├── ChatBot.astro        # AI client inquiry chatbot
 │   │   └── schedule-meeting.astro # Google Calendar integration
 │   ├── content/        # Content configuration (Sanity CMS)
@@ -109,7 +110,11 @@ Sanity Studio will be available at `http://localhost:3333`
 │   │   ├── services.astro        # Service packages & pricing
 │   │   ├── case-studies.astro    # Client success stories
 │   │   ├── case-studies/         # Individual case study pages
-│   │   └── contact.astro         # Lead generation & contact
+│   │   ├── contact.astro         # Lead generation & contact
+│   │   └── id/                   # Indonesian language pages
+│   │       ├── index.astro       # Indonesian homepage
+│   │       ├── services.astro    # Indonesian services page
+│   │       └── contact.astro     # Indonesian contact page
 │   └── schemas/       # Sanity CMS schemas
 ├── public/            # Public static files
 │   └── chatbot.js     # Client-side AI functionality
@@ -130,6 +135,7 @@ Sanity Studio will be available at `http://localhost:3333`
 ### Technical Features:
 - **🌙 Dark mode support** with system preference detection
 - **📱 Responsive design** optimized for all devices
+- **🌍 Bilingual support** (English/Indonesian) with automatic route detection
 - **🔍 SEO optimized** with meta tags, JSON-LD schema, Open Graph
 - **♿ Accessibility compliant** with ARIA labels, skip navigation, proper landmarks
 - **🎨 Modern UI** with Tailwind CSS and custom styling
@@ -141,9 +147,29 @@ Sanity Studio will be available at `http://localhost:3333`
 ### Business Conversion Features:
 - **📈 Lead Generation** - Free 10-point reporting audit
 - **💬 Multiple Contact Channels** - Email, WhatsApp, urgent project paths
-- **🎯 Clear CTAs** - "Get Free Audit", "Schedule Discussion", "View Packages"
+- **🎯 Clear CTAs** - "Get Free Audit", "Schedule Discussion", "Request Custom Quote"
 - **📊 Social Proof** - Real case studies with measurable outcomes
-- **💰 Transparent Pricing** - Package tiers in Indonesian Rupiah
+- **💰 Flexible Pricing** - Fixed packages + scope-dependent Enterprise quotes
+- **🌏 Localized Experience** - Full Indonesian language support for local market
+
+## 🌍 Internationalization (i18n)
+
+The site supports **English and Indonesian (Bahasa Indonesia)** to serve the Jakarta business market effectively.
+
+### Language Features:
+- **🔄 Language Switcher** - Toggle between EN/ID with persistent routing
+- **📍 Route-based Localization** - `/` for English, `/id/` for Indonesian pages
+- **🎯 Localized Content** - All business copy, pricing, and CTAs translated
+- **💼 Market-specific Pricing** - Indonesian Rupiah with local business context
+- **🔗 Smart URL Handling** - Proper routing between language versions
+
+### Implementation:
+- **Component**: `src/components/LanguageSwitcher.astro` - Handles language toggle logic
+- **Routing**: Astro file-based routing with `/id/` prefix for Indonesian pages
+- **Detection**: Automatic language detection based on URL path
+- **Fallbacks**: Graceful handling of unavailable translations
+
+This ensures Jakarta businesses can interact with the site in their preferred language while maintaining SEO benefits for both markets.
 
 ## 🤖 AI Chat Bot
 

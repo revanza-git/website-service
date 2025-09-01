@@ -3,11 +3,32 @@ import ChatBot from "../components/ChatBot.astro";
 import Footer from "../components/footer.astro";
 import Header from "../components/header.astro";
 import SquareLines from "../components/square-lines.astro";
-const { title, description = "AI-powered data automation and Power BI dashboard services for Jakarta businesses. Cut reporting time by 80% in 2-3 weeks with proven automation solutions." } = Astro.props;
+
+const { title, description = "AI-powered data automation and Power BI dashboard services for Jakarta businesses. Cut reporting time by 80% in 2-3 weeks with proven automation solutions.", jsonLd } = Astro.props;
+
+// Language detection
+const currentPath = Astro.url.pathname;
+const isIndonesian = currentPath.startsWith('/id/');
+const lang = isIndonesian ? 'id' : 'en';
+const baseUrl = 'https://astro-aria.vercel.app';
+
+// Generate alternate URLs for hreflang
+const getAlternateUrl = (path: string) => {
+  if (isIndonesian) {
+    return path.replace('/id/', '/') || '/';
+  } else {
+    if (path === '/' || path === '/services' || path === '/contact') {
+      return `/id${path === '/' ? '' : path}`;
+    }
+    return '/id';
+  }
+};
+
+const alternateUrl = getAlternateUrl(currentPath);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,7 +36,12 @@ const { title, description = "AI-powered data automation and Power BI dashboard 
     
     <!-- SEO Meta Tags -->
     <meta name="description" content={description} />
-    <link rel="canonical" href="https://astro-aria.vercel.app{Astro.url.pathname}" />
+    <link rel="canonical" href={`${baseUrl}${Astro.url.pathname}`} />
+    
+    <!-- Hreflang Tags -->
+    <link rel="alternate" hreflang="en-ID" href={`${baseUrl}${isIndonesian ? alternateUrl : currentPath}`} />
+    <link rel="alternate" hreflang="id-ID" href={`${baseUrl}${isIndonesian ? currentPath : alternateUrl}`} />
+    <link rel="alternate" hreflang="x-default" href={`${baseUrl}${isIndonesian ? alternateUrl : currentPath}`} />
     <meta name="keywords" content="Power BI, data automation, Jakarta, Indonesia, Excel automation, business intelligence, reporting automation, data visualization" />
     <meta name="author" content="Revanza Raytama" />
     <meta name="robots" content="index, follow" />
@@ -33,64 +59,10 @@ const { title, description = "AI-powered data automation and Power BI dashboard 
     <meta name="twitter:description" content="Cut reporting time by 80% in 2-3 weeks with proven automation solutions for Jakarta businesses." />
     <meta name="twitter:image" content="https://astro-aria.vercel.app/assets/images/cover.png" />
     
-    <!-- JSON-LD Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "name": "Revanza Data Solutions",
-          "url": "https://astro-aria.vercel.app",
-          "sameAs": [
-            "https://linkedin.com/in/revanza",
-            "https://github.com/revanza"
-          ],
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "email": "revanza.raytama@gmail.com",
-            "contactType": "customer service",
-            "areaServed": "ID"
-          }
-        },
-        {
-          "@type": "Service",
-          "name": "Data Automation & Power BI Dashboards",
-          "description": "AI-powered data automation and Power BI dashboard services for Jakarta businesses",
-          "areaServed": "ID",
-          "priceRange": "Rp10M–90M",
-          "provider": {
-            "@type": "Organization",
-            "name": "Revanza Data Solutions"
-          },
-          "serviceType": "Data Automation, Business Intelligence, Power BI Development",
-          "offers": [
-            {
-              "@type": "Offer",
-              "name": "Starter Package",
-              "lowPrice": "10000000",
-              "highPrice": "15000000",
-              "priceCurrency": "IDR"
-            },
-            {
-              "@type": "Offer", 
-              "name": "Growth Package",
-              "lowPrice": "25000000",
-              "highPrice": "35000000",
-              "priceCurrency": "IDR"
-            },
-            {
-              "@type": "Offer",
-              "name": "Enterprise Package", 
-              "lowPrice": "50000000",
-              "highPrice": "90000000",
-              "priceCurrency": "IDR"
-            }
-          ]
-        }
-      ]
-    }
-    </script>
+    <!-- JSON-LD Schema (only for homepage) -->
+    {jsonLd && (
+      <script type="application/ld+json" set:html={jsonLd}></script>
+    )}
 
     <!-- Used to add dark mode right away, adding here prevents any flicker -->
     <script is:inline>
