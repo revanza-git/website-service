@@ -1,128 +1,143 @@
 ---
 import Button from "../components/button.astro";
-import ScheduleMeeting from "../components/schedule-meeting.astro";
-import Projects from "../components/home/projects.astro";
-import Separator from "../components/home/separator.astro";
-import Writings from "../components/home/writings.astro";
+import Badge from "../components/Badge.astro";
+import PricingCard from "../components/PricingCard.astro";
 import Layout from "../layouts/main.astro";
 ---
 
-<Layout title="Revan">
-  <div
-    class="relative z-20 w-full max-w-4xl mx-auto mt-16 px-7 md:mt-24 lg:mt-32 xl:px-0"
-  >
-    <div class="flex flex-col items-center md:flex-row">
-      <!-- ▒▒▒  LEFT / CONTENT  ▒▒▒ -->
-      <div class="relative w-full md:w-1/2">
-        <h1
-          class="mb-5 text-4xl font-bold leading-tight md:text-4xl lg:text-6xl dark:text-white"
-        >
-          Hi, I'm Revanza<span class="text-blue-500">.</span>
-        </h1>
+<Layout title="AI-Powered Data Automation & Power BI Dashboards - Jakarta Business Solutions">
+  <main id="main-content">
+  <!-- Hero Section -->
+  <div class="relative z-20 w-full max-w-4xl mx-auto mt-16 px-7 md:mt-24 lg:mt-32 xl:px-0">
+    <div class="text-center">
+      <h1 class="mb-6 text-4xl font-bold leading-tight md:text-5xl lg:text-6xl dark:text-white">
+        AI-Powered Data Automation & Power BI Dashboards for Jakarta Businesses
+      </h1>
+      
+      <p class="mb-8 text-lg text-neutral-600 dark:text-neutral-400 max-w-3xl mx-auto">
+        Stop wasting 20+ hours monthly on Excel reports that break every time data changes. I blend 8+ years enterprise experience with AI tools (Claude, Lovable, Copilot) to build bulletproof Power BI automation that your finance team will actually use.
+      </p>
 
-        <p class="mb-6 text-base text-neutral-600 dark:text-neutral-400">
-          Award‑winning <strong class="text-blue-500"
-            >Senior Full‑Stack Engineer</strong
-          > &
-          <strong class="text-blue-500">Project Manager</strong> who turns
-          <strong class="text-blue-500">complex business problems</strong> into scalable
-          products across energy, insurance, and telco. Data‑driven by default, I
-          architect integration‑ready systems that cut manual effort by 80% and save&nbsp;💰
-          <strong title="~USD XXXK">Rp&nbsp;X.XB/yr</strong>. Experienced in
-          leading cross‑functional Agile squads end‑to‑end—translating strategy
-          into shippable roadmaps, clearing blockers, and delivering fast,
-          fault‑free releases.
-        </p>
-
-        <p class="mb-2 font-semibold text-neutral-800 dark:text-neutral-200">
-          What I can build for you:
-        </p>
-
-        <ul
-          class="py-2 space-y-4 text-sm list-none text-neutral-500 dark:text-neutral-400"
-        >
-          <li class="flex items-start space-x-2">
-            <span class="mr-2">⚙️</span>
-            <div>
-              <strong>End-to-End Platforms</strong>
-              <p>From UX to cloud, production-ready in weeks—not months.</p>
-            </div>
-          </li>
-
-          <li class="flex items-start space-x-2">
-            <span class="mr-2">🔗</span>
-            <div>
-              <strong>System Integration & Data Pipelines</strong>
-              <p>Clean, reliable data flow for smarter, faster decisions.</p>
-            </div>
-          </li>
-
-          <li class="flex items-start space-x-2">
-            <span class="mr-2">📊</span>
-            <div>
-              <strong>Real-Time Dashboards</strong>
-              <p>T+0 insights that replace spreadsheet chaos.</p>
-            </div>
-          </li>
-
-          <li class="flex items-start space-x-2">
-            <span class="mr-2">🛡️</span>
-            <div>
-              <strong>Secure Architecture</strong>
-              <p>OAuth2, least-privilege, and audit trails baked in.</p>
-            </div>
-          </li>
-
-          <li class="flex items-start space-x-2">
-            <span class="mr-2">🚀</span>
-            <div>
-              <strong>Delivery Leadership</strong>
-              <p>Agile OKRs, CI/CD, and mentoring that 10× team velocity.</p>
-            </div>
-          </li>
-        </ul>
-
-        <div class="flex flex-col sm:flex-row gap-3">
-          <Button text="Work with me" link="/about" />
-          <ScheduleMeeting />
-        </div>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+        <Button text="Get Free 10-Point Audit (48hr delivery)" link="/contact" />
+        <Button text="See Packages & Pricing" link="/services" />
       </div>
-      <div
-        class="relative justify-end hidden w-full mt-10 md:flex md:pl-10 md:w-1/2 md:mt-0 md:translate-y-4 xl:translate-y-0"
-      >
-        <div class="relative z-50 w-full">
-          <div
-            class="absolute bottom-0 z-40 w-16 h-16 -translate-x-6 -translate-y-1/2 lg:top-auto top-0 lg:-translate-y-[330px] rounded-full"
-          >
-            <span
-              class="relative z-20 flex items-center justify-center w-full h-full text-2xl border-8 border-white rounded-full dark:border-neutral-950 bg-neutral-100 dark:bg-neutral-900"
-            >
-              <span
-                class="flex items-center justify-center w-full h-full bg-white border border-dashed rounded-full dark:bg-neutral-950 border-neutral-300 dark:border-neutral-700"
-                >👋</span
-              >
-            </span>
-          </div>
-          <div class="relative z-30 px-10">
-            <img
-              src="/assets/images/my-photo.png"
-              loading="eager"
-              decoding="auto"
-              class="relative z-30 w-full aspect-[2688/3575] md:max-w-md mx-auto dark:-translate-y-0.5"
-              style="object-fit: cover;"
-            />
-          </div>
-          <div
-            class="absolute bottom-0 right-0 z-20 w-full h-full lg:h-[420px] translate-x-0 -translate-y-px border border-dashed rounded-2xl bg-gradient-to-r dark:from-neutral-950 dark:via-black dark:to-neutral-950 from-white via-neutral-50 to-white border-neutral-300 dark:border-neutral-700"
-          >
-          </div>
-        </div>
+
+      <!-- KPI Badges -->
+      <div class="flex flex-wrap gap-4 justify-center">
+        <Badge text="Rp 1.9B avoided" />
+        <Badge text="80+ hours/month saved" />
+        <Badge text="5+ pipelines & 100+ tables" />
+        <Badge text="95% on-time" />
       </div>
     </div>
   </div>
 
-  <Separator text="Check out my projects" />
-  <Projects />
-  <Separator text="Some of my writing" />
-  <Writings />
+  <!-- Services Preview -->
+  <div class="relative z-20 w-full max-w-6xl mx-auto mt-24 px-7 xl:px-0">
+    <h2 class="text-3xl font-bold text-center mb-12 dark:text-white">Choose Your Growth Package</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <PricingCard 
+        title="Starter"
+        price="Rp 10–15M"
+        description="Perfect for small businesses"
+        features={["Basic Power BI setup", "Excel to Power BI migration", "Basic automation", "2-week delivery"]}
+        cta="Audit Gratis 10 Poin"
+        ctaLink="/contact"
+      />
+      
+      <PricingCard 
+        title="Growth"
+        price="Rp 25–35M"
+        description="For growing enterprises"
+        features={["Advanced dashboards", "Data pipeline automation", "Multi-source integration", "Training included"]}
+        cta="Diskusi 20 Menit"
+        ctaLink="/contact"
+        popular={true}
+      />
+      
+      <PricingCard 
+        title="Enterprise"
+        price="Rp 50–90M"
+        description="Complete transformation"
+        features={["Full automation suite", "Real-time analytics", "Custom integrations", "Ongoing support"]}
+        cta="Lihat Paket & Harga"
+        ctaLink="/services"
+      />
+      
+      <PricingCard 
+        title="Ops Care"
+        price="Rp 3–8M/mo"
+        description="Ongoing maintenance"
+        features={["Monthly optimizations", "Performance monitoring", "Issue resolution", "System updates"]}
+        cta="Learn More"
+        ctaLink="/services"
+      />
+    </div>
+  </div>
+
+  <!-- AI-Powered Workflow Section -->
+  <div class="relative z-20 w-full max-w-4xl mx-auto mt-24 px-7 xl:px-0">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold mb-6 dark:text-white">AI-Powered Development Workflow</h2>
+      <p class="text-lg text-neutral-600 dark:text-neutral-400">
+        I leverage Claude, Lovable, and GitHub Copilot daily to deliver faster, more reliable solutions.
+      </p>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="text-center">
+        <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
+          <span class="text-2xl" aria-hidden="true">🤖</span>
+        </div>
+        <h3 class="text-xl font-semibold mb-2 dark:text-white">Claude AI</h3>
+        <p class="text-neutral-600 dark:text-neutral-400">Advanced reasoning for complex business logic and data transformations.</p>
+      </div>
+      
+      <div class="text-center">
+        <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
+          <span class="text-2xl" aria-hidden="true">⚡</span>
+        </div>
+        <h3 class="text-xl font-semibold mb-2 dark:text-white">Lovable</h3>
+        <p class="text-neutral-600 dark:text-neutral-400">Rapid prototyping and UI development for faster iterations.</p>
+      </div>
+      
+      <div class="text-center">
+        <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
+          <span class="text-2xl" aria-hidden="true">👨‍💻</span>
+        </div>
+        <h3 class="text-xl font-semibold mb-2 dark:text-white">GitHub Copilot</h3>
+        <p class="text-neutral-600 dark:text-neutral-400">Code completion and optimization for enterprise-grade solutions.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Case Study Teasers -->
+  <div class="relative z-20 w-full max-w-4xl mx-auto mt-24 px-7 xl:px-0 mb-24">
+    <h2 class="text-3xl font-bold text-center mb-12 dark:text-white">Real Results from Real Projects</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="p-6 rounded-2xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900">
+        <h3 class="text-xl font-semibold mb-3 dark:text-white">Energy Sector Transformation</h3>
+        <p class="text-neutral-600 dark:text-neutral-400 mb-4">
+          Helped Pertamina Subholding automate their reporting processes, reducing manual work by 75% and improving data accuracy.
+        </p>
+        <a href="/case-studies/energy-pertamina" class="text-blue-500 hover:text-blue-600 font-medium">
+          Read case study →
+        </a>
+      </div>
+      
+      <div class="p-6 rounded-2xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900">
+        <h3 class="text-xl font-semibold mb-3 dark:text-white">Insurance Analytics Platform</h3>
+        <p class="text-neutral-600 dark:text-neutral-400 mb-4">
+          Built comprehensive Power BI dashboards for Equity Life, enabling real-time policy tracking and risk assessment.
+        </p>
+        <a href="/case-studies/insurance-equitylife" class="text-blue-500 hover:text-blue-600 font-medium">
+          Read case study →
+        </a>
+      </div>
+    </div>
+  </div>
+  </main>
 </Layout>

@@ -1,13 +1,22 @@
-# Revanza's Portfolio
+# Revanza Data Solutions - Business Services Site
 
-This is Revanza Raytama's personal portfolio website, built from scratch using Astro and integrated with Sanity CMS for blog functionality. The project showcases work, thoughts, and experiences while maintaining a focus on performance and developer experience.
+AI-Powered Data Automation & Power BI Dashboard services for Jakarta businesses. This client-ready business website showcases data automation packages, case studies, and lead generation functionality built with Astro.
 
-🌐 **Live Site**: [https://revanza.vercel.app](https://revanza.vercel.app)
+🌐 **Live Site**: [https://astro-aria.vercel.app](https://astro-aria.vercel.app)
 
-## 👨‍💻 About Me
+## 💼 Business Services
 
-- Email: [revanza.raytama@gmail.com](mailto:revanza.raytama@gmail.com)
-- LinkedIn: [@revanzaraytama](https://www.linkedin.com/in/revanzaraytama/)
+**Data Automation & Power BI Solutions for Jakarta Businesses**
+
+- 📧 Email: [revanza.raytama@gmail.com](mailto:revanza.raytama@gmail.com)
+- 💬 WhatsApp: [+62 812-7298-4508](https://wa.me/6281272984508)
+- 💼 LinkedIn: [@revanzaraytama](https://www.linkedin.com/in/revanzaraytama/)
+
+### Service Packages:
+- **Starter Package**: Rp 10-15M (Excel to Power BI migration)
+- **Growth Package**: Rp 25-35M (Advanced automation & training)
+- **Enterprise Package**: Rp 50-90M (Complete transformation)
+- **Ops Care**: Rp 3-8M/month (Ongoing maintenance)
 
 ## 🚀 Tech Stack
 
@@ -33,8 +42,8 @@ This is Revanza Raytama's personal portfolio website, built from scratch using A
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/revanza-git/website.git
-cd website
+git clone https://github.com/revanza-git/website-service.git
+cd website-service
 ```
 
 2. Install dependencies using npm:
@@ -85,46 +94,56 @@ Sanity Studio will be available at `http://localhost:3333`
 /
 ├── src/
 │   ├── assets/         # Static assets like images and fonts
-│   ├── collections/    # Content collections and schemas
+│   ├── collections/    # Menu configuration
 │   ├── components/     # Reusable UI components
-│   │   ├── button.astro
-│   │   ├── ChatBot.astro  # AI-powered interactive chatbot
-│   │   ├── schedule-meeting.astro  # Google Calendar meeting scheduler
-│   │   └── home/
-│   │       ├── projects.astro
-│   │       ├── separator.astro
-│   │       └── writings.astro
-│   ├── content/        # Content configuration
-│   ├── layouts/        # Page layouts and templates
-│   ├── lib/           # Utility functions and shared code
-│   ├── pages/         # Route components
+│   │   ├── button.astro         # CTA buttons
+│   │   ├── Badge.astro          # KPI badges
+│   │   ├── PricingCard.astro    # Service package cards
+│   │   ├── ChatBot.astro        # AI client inquiry chatbot
+│   │   └── schedule-meeting.astro # Google Calendar integration
+│   ├── content/        # Content configuration (Sanity CMS)
+│   ├── layouts/        # Page layouts with SEO & JSON-LD
+│   ├── lib/           # Utility functions and Sanity client
+│   ├── pages/         # Business pages
+│   │   ├── index.astro           # Homepage with hero & services preview
+│   │   ├── services.astro        # Service packages & pricing
+│   │   ├── case-studies.astro    # Client success stories
+│   │   ├── case-studies/         # Individual case study pages
+│   │   └── contact.astro         # Lead generation & contact
 │   └── schemas/       # Sanity CMS schemas
 ├── public/            # Public static files
-│   └── chatbot.js     # Client-side AI chatbot functionality
-├── .sanity/          # Sanity Studio configuration
+│   └── chatbot.js     # Client-side AI functionality
 ├── astro.config.mjs  # Astro configuration
 ├── sanity.config.ts  # Sanity CMS configuration
 ├── tailwind.config.mjs # Tailwind CSS configuration
-├── package.json      # Project dependencies and scripts
-└── .node-version     # Node.js version specification
+└── package.json      # Project dependencies and scripts
 ```
 
-## 🎨 Features
+## 🎨 Business Site Features
 
+### Core Business Pages:
+- **🏠 Homepage** - AI-powered hero, KPI badges, service previews, case study teasers
+- **💼 Services** - Detailed packages, process, FAQ, payment terms, SLAs
+- **📊 Case Studies** - Real client results (Pertamina, Equity Life)
+- **📞 Contact** - Lead magnet, WhatsApp/email integration, free audit offer
+
+### Technical Features:
 - **🌙 Dark mode support** with system preference detection
 - **📱 Responsive design** optimized for all devices
-- **📝 Blog/Writing section** with rich text support
-- **🚀 Projects showcase** with filtering capabilities
-- **🔒 Type-safe content** collections and schemas
+- **🔍 SEO optimized** with meta tags, JSON-LD schema, Open Graph
+- **♿ Accessibility compliant** with ARIA labels, skip navigation, proper landmarks
 - **🎨 Modern UI** with Tailwind CSS and custom styling
-- **⚡ Performance optimized** with Astro's partial hydration
-- **🔍 SEO friendly** with meta tags and structured data
-- **📰 RSS feed generation** for blog posts
-- **🔧 Portable Text support** for rich content
-- **🌍 Environment variable management** with dotenv
+- **⚡ Performance optimized** with Astro's static generation
+- **🤖 AI-powered chatbot** for client inquiries (WebGPU compatible)
+- **📅 Google Calendar integration** for client meeting scheduling
 - **✨ Code quality enforcement** with Biome
-- **🤖 AI-powered chatbot** for interactive portfolio exploration (client-side)
-- **📅 Google Calendar integration** for easy meeting scheduling
+
+### Business Conversion Features:
+- **📈 Lead Generation** - Free 10-point reporting audit
+- **💬 Multiple Contact Channels** - Email, WhatsApp, urgent project paths
+- **🎯 Clear CTAs** - "Get Free Audit", "Schedule Discussion", "View Packages"
+- **📊 Social Proof** - Real case studies with measurable outcomes
+- **💰 Transparent Pricing** - Package tiers in Indonesian Rupiah
 
 ## 🤖 AI Chat Bot
 
@@ -190,10 +209,11 @@ This feature streamlines the client onboarding process by removing friction from
 
 Content is managed through Sanity CMS, providing a user-friendly interface for managing:
 
-- Blog posts
-- Projects
-- Site settings
-- Media assets
+- Blog posts (technical content)
+- Case studies and client testimonials
+- Service packages and pricing
+- Company information and team details
+- Media assets and project images
 
 The content is fetched using GROQ queries and rendered using Portable Text components.
 
@@ -278,12 +298,13 @@ After deployment:
    - Vercel handles deployments automatically
    - AI chatbot runs client-side with no server dependencies
 
-### Deployment Cost Optimization
+### Business Site Deployment Benefits
 
-- **🆓 Free tier friendly**: Static site with client-side AI = $0 hosting costs
-- **📊 No API usage fees**: AI runs locally, no external API calls
-- **⚡ Fast builds**: Optimized build process for quick deployments
-- **🔄 Auto-deployments**: Git-based workflow with automatic rebuilds
+- **🆓 Free hosting**: Static site deployment = $0 hosting costs on Vercel
+- **📊 No server dependencies**: Client-side AI = no backend costs
+- **⚡ Fast loading**: Optimized for business conversion and user experience
+- **🔍 SEO optimized**: JSON-LD schema for Google Business visibility
+- **🔄 Auto-deployments**: Git-based workflow for easy updates
 
 ## 🎯 Browser Compatibility
 

@@ -3,7 +3,7 @@ import ChatBot from "../components/ChatBot.astro";
 import Footer from "../components/footer.astro";
 import Header from "../components/header.astro";
 import SquareLines from "../components/square-lines.astro";
-const { title } = Astro.props;
+const { title, description = "AI-powered data automation and Power BI dashboard services for Jakarta businesses. Cut reporting time by 80% in 2-3 weeks with proven automation solutions." } = Astro.props;
 ---
 
 <!doctype html>
@@ -12,6 +12,85 @@ const { title } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content={description} />
+    <link rel="canonical" href="https://astro-aria.vercel.app{Astro.url.pathname}" />
+    <meta name="keywords" content="Power BI, data automation, Jakarta, Indonesia, Excel automation, business intelligence, reporting automation, data visualization" />
+    <meta name="author" content="Revanza Raytama" />
+    <meta name="robots" content="index, follow" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="AI-Powered Data Automation & Power BI Dashboards - Jakarta" />
+    <meta property="og:description" content="Transform your Excel chaos into automated Power BI insights. Cut reporting time by 80% in 2-3 weeks." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://astro-aria.vercel.app" />
+    <meta property="og:image" content="https://astro-aria.vercel.app/assets/images/cover.png" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI-Powered Data Automation & Power BI Dashboards" />
+    <meta name="twitter:description" content="Cut reporting time by 80% in 2-3 weeks with proven automation solutions for Jakarta businesses." />
+    <meta name="twitter:image" content="https://astro-aria.vercel.app/assets/images/cover.png" />
+    
+    <!-- JSON-LD Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Revanza Data Solutions",
+          "url": "https://astro-aria.vercel.app",
+          "sameAs": [
+            "https://linkedin.com/in/revanza",
+            "https://github.com/revanza"
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "revanza.raytama@gmail.com",
+            "contactType": "customer service",
+            "areaServed": "ID"
+          }
+        },
+        {
+          "@type": "Service",
+          "name": "Data Automation & Power BI Dashboards",
+          "description": "AI-powered data automation and Power BI dashboard services for Jakarta businesses",
+          "areaServed": "ID",
+          "priceRange": "Rp10M–90M",
+          "provider": {
+            "@type": "Organization",
+            "name": "Revanza Data Solutions"
+          },
+          "serviceType": "Data Automation, Business Intelligence, Power BI Development",
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Starter Package",
+              "lowPrice": "10000000",
+              "highPrice": "15000000",
+              "priceCurrency": "IDR"
+            },
+            {
+              "@type": "Offer", 
+              "name": "Growth Package",
+              "lowPrice": "25000000",
+              "highPrice": "35000000",
+              "priceCurrency": "IDR"
+            },
+            {
+              "@type": "Offer",
+              "name": "Enterprise Package", 
+              "lowPrice": "50000000",
+              "highPrice": "90000000",
+              "priceCurrency": "IDR"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 
     <!-- Used to add dark mode right away, adding here prevents any flicker -->
     <script is:inline>
@@ -37,6 +116,7 @@ const { title } = Astro.props;
   <body
     class="antialiased bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100"
   >
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-blue-600 text-white px-4 py-2 rounded">Skip to main content</a>
     <SquareLines />
     <Header />
     <slot />

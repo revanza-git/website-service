@@ -4,15 +4,15 @@
 		"url": "/"
 	},
 	{
-		"name": "Posts",
-		"url": "/posts"
+		"name": "Services",
+		"url": "/services"
 	},
 	{
-		"name": "Projects",
-		"url": "/projects"
+		"name": "Case Studies",
+		"url": "/case-studies"
 	},
 	{
-		"name": "About",
-		"url": "/about"
+		"name": "Contact",
+		"url": "/contact"
 	}
 ]

@@ -1,0 +1,104 @@
+---
+import Button from "../components/button.astro";
+import Layout from "../layouts/main.astro";
+---
+
+<Layout title="Case Studies - Real Results from Data Automation Projects" description="Real Power BI automation results: Pertamina (75% time reduction), Equity Life (100% error elimination). See detailed case studies from Jakarta business transformations.">
+  <main id="main-content">
+  <div class="relative z-20 w-full max-w-4xl mx-auto mt-16 px-7 md:mt-24 lg:mt-32 xl:px-0">
+    
+    <!-- Hero -->
+    <div class="text-center mb-16">
+      <h1 class="mb-6 text-4xl font-bold leading-tight md:text-5xl dark:text-white">
+        Case Studies
+      </h1>
+      <p class="text-lg text-neutral-600 dark:text-neutral-400 max-w-3xl mx-auto">
+        Real results from real projects. See how we've transformed data operations for leading Jakarta businesses.
+      </p>
+    </div>
+
+    <!-- Case Studies Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-24">
+      
+      <!-- Energy Case Study -->
+      <div class="group">
+        <div class="p-8 rounded-2xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 hover:border-blue-500 dark:hover:border-blue-400 transition-colors duration-300">
+          <div class="flex items-center mb-4">
+            <img src="/assets/images/experiences/equity-life.ico" alt="Pertamina Subholding company logo" class="w-12 h-12 rounded-lg mr-4">
+            <div>
+              <h3 class="text-xl font-semibold dark:text-white">Energy Sector Transformation</h3>
+              <p class="text-sm text-neutral-500 dark:text-neutral-400">Pertamina Subholding</p>
+            </div>
+          </div>
+          
+          <p class="text-neutral-600 dark:text-neutral-400 mb-6">
+            Automated manual reporting processes for Indonesia's largest energy company, reducing processing time by 75% and eliminating human errors in critical financial reports.
+          </p>
+          
+          <div class="grid grid-cols-2 gap-4 mb-6 text-sm">
+            <div>
+              <span class="font-semibold text-neutral-900 dark:text-white">Time Saved:</span>
+              <span class="text-neutral-600 dark:text-neutral-400 block">60+ hours/month</span>
+            </div>
+            <div>
+              <span class="font-semibold text-neutral-900 dark:text-white">ROI:</span>
+              <span class="text-neutral-600 dark:text-neutral-400 block">450% in 6 months</span>
+            </div>
+          </div>
+          
+          <a href="/case-studies/energy-pertamina" class="inline-flex items-center text-blue-500 hover:text-blue-600 font-medium group-hover:translate-x-1 transition-transform duration-200">
+            Read full case study 
+            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Insurance Case Study -->
+      <div class="group">
+        <div class="p-8 rounded-2xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 hover:border-blue-500 dark:hover:border-blue-400 transition-colors duration-300">
+          <div class="flex items-center mb-4">
+            <img src="/assets/images/experiences/equity-life.ico" alt="Equity Life Indonesia company logo" class="w-12 h-12 rounded-lg mr-4">
+            <div>
+              <h3 class="text-xl font-semibold dark:text-white">Insurance Analytics Platform</h3>
+              <p class="text-sm text-neutral-500 dark:text-neutral-400">Equity Life Indonesia</p>
+            </div>
+          </div>
+          
+          <p class="text-neutral-600 dark:text-neutral-400 mb-6">
+            Built comprehensive real-time analytics platform for policy management, claims processing, and risk assessment, enabling data-driven decision making across all departments.
+          </p>
+          
+          <div class="grid grid-cols-2 gap-4 mb-6 text-sm">
+            <div>
+              <span class="font-semibold text-neutral-900 dark:text-white">Dashboards:</span>
+              <span class="text-neutral-600 dark:text-neutral-400 block">15+ real-time reports</span>
+            </div>
+            <div>
+              <span class="font-semibold text-neutral-900 dark:text-white">Data Sources:</span>
+              <span class="text-neutral-600 dark:text-neutral-400 block">8 integrated systems</span>
+            </div>
+          </div>
+          
+          <a href="/case-studies/insurance-equitylife" class="inline-flex items-center text-blue-500 hover:text-blue-600 font-medium group-hover:translate-x-1 transition-transform duration-200">
+            Read full case study 
+            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="text-center">
+      <h2 class="text-3xl font-bold mb-6 dark:text-white">Ready for Similar Results?</h2>
+      <p class="text-lg text-neutral-600 dark:text-neutral-400 mb-8 max-w-2xl mx-auto">
+        Get your free 10-point reporting audit and discover how much time you could save.
+      </p>
+      <Button text="Get Your Free Audit" link="/contact" />
+    </div>
+  </div>
+  </main>
+</Layout>

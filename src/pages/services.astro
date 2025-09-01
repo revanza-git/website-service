@@ -1,0 +1,213 @@
+---
+import Button from "../components/button.astro";
+import PricingCard from "../components/PricingCard.astro";
+import Layout from "../layouts/main.astro";
+---
+
+<Layout title="AI Data Automation Services & Power BI Packages - Jakarta" description="Choose from Starter (Rp 10-15M), Growth (Rp 25-35M), or Enterprise (Rp 50-90M) Power BI automation packages. Includes process, FAQ, payment terms & SLAs for Jakarta businesses.">
+  <main id="main-content">
+  <div class="relative z-20 w-full max-w-6xl mx-auto mt-16 px-7 md:mt-24 lg:mt-32 xl:px-0">
+    
+    <!-- Hero -->
+    <div class="text-center mb-16">
+      <h1 class="mb-6 text-4xl font-bold leading-tight md:text-5xl dark:text-white">
+        Services & Pricing
+      </h1>
+      <p class="text-lg text-neutral-600 dark:text-neutral-400 max-w-3xl mx-auto">
+        Transform your data chaos into automated insights with our proven packages designed for Jakarta businesses.
+      </p>
+    </div>
+
+    <!-- Service Packages -->
+    <div class="mb-24">
+      <h2 class="text-3xl font-bold text-center mb-12 dark:text-white">Choose Your Package</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <PricingCard 
+          title="Starter Package"
+          price="Rp 10–15M"
+          description="Perfect for small to medium businesses starting their data journey"
+          features={[
+            "Excel to Power BI migration",
+            "Basic dashboard setup (3-5 reports)",
+            "Data cleaning & transformation",
+            "Basic automation setup", 
+            "2-week delivery",
+            "1 week of post-launch support"
+          ]}
+          cta="Get Free Audit"
+          ctaLink="/contact"
+        />
+        
+        <PricingCard 
+          title="Growth Package"
+          price="Rp 25–35M"
+          description="For growing enterprises ready to scale"
+          features={[
+            "Advanced multi-source dashboards",
+            "Automated data pipeline setup",
+            "Real-time data integration",
+            "Custom KPI tracking",
+            "Team training (4 hours)",
+            "3-week delivery",
+            "2 weeks of optimization"
+          ]}
+          cta="Schedule Discussion"
+          ctaLink="/contact"
+          popular={true}
+        />
+        
+        <PricingCard 
+          title="Enterprise Package"
+          price="Rp 50–90M"
+          description="Complete digital transformation"
+          features={[
+            "Full automation suite",
+            "Advanced analytics & AI insights",
+            "Custom integrations",
+            "Security & compliance setup",
+            "Comprehensive training program",
+            "4-6 week delivery",
+            "1 month of ongoing support"
+          ]}
+          cta="Get Custom Quote"
+          ctaLink="/contact"
+        />
+        
+        <PricingCard 
+          title="Ops Care"
+          price="Rp 3–8M/month"
+          description="Ongoing maintenance & optimization"
+          features={[
+            "Monthly performance optimization",
+            "Proactive monitoring",
+            "Issue resolution (4-hour SLA)",
+            "System updates & maintenance",
+            "Monthly strategy calls",
+            "Priority support"
+          ]}
+          cta="Start Ops Care"
+          ctaLink="/contact"
+        />
+      </div>
+    </div>
+
+    <!-- Process -->
+    <div class="mb-24">
+      <h2 class="text-3xl font-bold text-center mb-12 dark:text-white">Our Proven Process</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center text-2xl font-bold text-blue-600 dark:text-blue-400">
+            1
+          </div>
+          <h3 class="text-xl font-semibold mb-2 dark:text-white">Audit & Analysis</h3>
+          <p class="text-neutral-600 dark:text-neutral-400">Deep dive into your current reporting processes and pain points.</p>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center text-2xl font-bold text-blue-600 dark:text-blue-400">
+            2
+          </div>
+          <h3 class="text-xl font-semibold mb-2 dark:text-white">Design & Planning</h3>
+          <p class="text-neutral-600 dark:text-neutral-400">Create detailed blueprint for your automated reporting system.</p>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center text-2xl font-bold text-blue-600 dark:text-blue-400">
+            3
+          </div>
+          <h3 class="text-xl font-semibold mb-2 dark:text-white">Build & Deploy</h3>
+          <p class="text-neutral-600 dark:text-neutral-400">Develop and implement your custom Power BI solution.</p>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center text-2xl font-bold text-blue-600 dark:text-blue-400">
+            4
+          </div>
+          <h3 class="text-xl font-semibold mb-2 dark:text-white">Train & Optimize</h3>
+          <p class="text-neutral-600 dark:text-neutral-400">Team training and continuous optimization for maximum ROI.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="mb-24">
+      <h2 class="text-3xl font-bold text-center mb-12 dark:text-white">Frequently Asked Questions</h2>
+      
+      <div class="max-w-4xl mx-auto space-y-6">
+        <div class="p-6 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900">
+          <h3 class="text-lg font-semibold mb-2 dark:text-white">How long does implementation take?</h3>
+          <p class="text-neutral-600 dark:text-neutral-400">Starter: 2 weeks, Growth: 3 weeks, Enterprise: 4-6 weeks. All packages include post-launch support.</p>
+        </div>
+        
+        <div class="p-6 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900">
+          <h3 class="text-lg font-semibold mb-2 dark:text-white">Do you work with existing Power BI setups?</h3>
+          <p class="text-neutral-600 dark:text-neutral-400">Yes, we can enhance and optimize your current Power BI environment or migrate from other platforms.</p>
+        </div>
+        
+        <div class="p-6 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900">
+          <h3 class="text-lg font-semibold mb-2 dark:text-white">What's included in the free audit?</h3>
+          <p class="text-neutral-600 dark:text-neutral-400">10-point assessment of your current reporting, time-saving opportunities, and custom roadmap for automation.</p>
+        </div>
+        
+        <div class="p-6 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900">
+          <h3 class="text-lg font-semibold mb-2 dark:text-white">Do you provide training?</h3>
+          <p class="text-neutral-600 dark:text-neutral-400">Yes, all packages include team training. Growth and Enterprise packages include comprehensive training programs.</p>
+        </div>
+        
+        <div class="p-6 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900">
+          <h3 class="text-lg font-semibold mb-2 dark:text-white">What if our data is too messy/complex?</h3>
+          <p class="text-neutral-600 dark:text-neutral-400">I specialize in untangling complex data. 80% of my projects start with "impossible" legacy systems. Free audit will show exactly what's possible.</p>
+        </div>
+        
+        <div class="p-6 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900">
+          <h3 class="text-lg font-semibold mb-2 dark:text-white">Is this worth the investment vs hiring internally?</h3>
+          <p class="text-neutral-600 dark:text-neutral-400">A senior Power BI developer costs Rp 200M+/year plus 6-month ramp time. Our Enterprise package delivers immediately for less than 6 months of that salary.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Terms & SLAs -->
+    <div class="mb-24">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <!-- Payment Terms -->
+        <div>
+          <h2 class="text-2xl font-bold mb-6 dark:text-white">Payment Terms</h2>
+          <div class="space-y-4 text-neutral-600 dark:text-neutral-400">
+            <p><strong>Project Packages:</strong> 50% upfront, 50% on delivery</p>
+            <p><strong>Ops Care:</strong> Monthly billing, no long-term contracts</p>
+            <p><strong>Payment Methods:</strong> Bank transfer, corporate invoicing available</p>
+            <p><strong>Currency:</strong> Indonesian Rupiah (IDR)</p>
+            <p><strong>Refund Policy:</strong> 100% refund if not satisfied after initial audit phase</p>
+          </div>
+        </div>
+        
+        <!-- SLAs -->
+        <div>
+          <h2 class="text-2xl font-bold mb-6 dark:text-white">Service Level Agreements</h2>
+          <div class="space-y-4 text-neutral-600 dark:text-neutral-400">
+            <p><strong>Response Time:</strong> 4 hours during business hours</p>
+            <p><strong>Critical Issues:</strong> 2-hour response, same-day resolution</p>
+            <p><strong>Uptime Guarantee:</strong> 99.5% for automated systems</p>
+            <p><strong>Data Security:</strong> Enterprise-grade encryption & compliance</p>
+            <p><strong>Support Hours:</strong> Mon-Fri 9AM-6PM WIB</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="text-center mb-16">
+      <h2 class="text-3xl font-bold mb-6 dark:text-white">Ready to Transform Your Reporting?</h2>
+      <p class="text-lg text-neutral-600 dark:text-neutral-400 mb-8 max-w-2xl mx-auto">
+        Start with a free 10-point audit to identify your biggest time-saving opportunities.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <Button text="Get Free 10-Point Audit" link="/contact" />
+        <Button text="Schedule 20-Min Discussion" link="/contact" />
+      </div>
+    </div>
+  </div>
+  </main>
+</Layout>
