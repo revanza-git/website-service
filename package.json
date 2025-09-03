@@ -31,15 +31,20 @@
 	},
 	"packageManager": "pnpm@9.12.2",
 	"dependencies": {
+		"@astrojs/sitemap": "^3.5.1",
+		"@astrojs/vercel": "^7.8.2",
 		"@mlc-ai/web-llm": "^0.2.79",
 		"@portabletext/to-html": "^2.0.14",
 		"@sanity/client": "^7.2.1",
 		"@sanity/image-url": "^1.1.0",
 		"@sanity/vision": "^3.88.3",
+		"@tailwindcss/forms": "^0.5.10",
 		"dotenv": "^16.5.0",
 		"groq": "^3.88.3",
+		"lucide-static": "^0.542.0",
 		"next-sanity": "^9.11.1",
 		"rss": "^1.2.2",
-		"styled-components": "^6.1.18"
+		"styled-components": "^6.1.18",
+		"zod": "^3.25.76"
 	}
 }

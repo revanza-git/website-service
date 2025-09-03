@@ -1,0 +1,101 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BreadCrumbs from '@/components/BreadCrumbs.astro';
+import { generateArticleSchema } from '@/utils/seo';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map(guide => ({
+    params: { slug: guide.slug },
+    props: { guide }
+  }));
+}
+
+export const prerender = true;
+
+const { guide } = Astro.props;
+const { title, excerpt, date, readingTime, tags } = guide.data;
+const { Content } = await guide.render();
+
+const breadcrumbs = [
+  { label: 'Home', href: '/en' },
+  { label: 'Guides', href: '/en/guides' },
+  { label: title }
+];
+
+const articleSchema = generateArticleSchema({
+  title,
+  description: excerpt,
+  url: `https://revanza.vercel.app/en/guides/${guide.slug}/`,
+  datePublished: date.toISOString()
+});
+---
+
+<BaseLayout 
+  title={`${title} | Revanza`}
+  description={excerpt}
+  canonical={`https://revanza.vercel.app/en/guides/${guide.slug}/`}
+  jsonLd={articleSchema}
+>
+  <article class="max-w-4xl mx-auto">
+    <div class="mb-8">
+      <BreadCrumbs items={breadcrumbs} />
+    </div>
+    
+    <header class="mb-12">
+      <div class="flex items-center gap-4 text-sm text-gray-500 mb-4">
+        <time datetime={date.toISOString()}>
+          {date.toLocaleDateString('en-US', { 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+          })}
+        </time>
+        <span>•</span>
+        <span>{readingTime}</span>
+      </div>
+      
+      <h1 class="text-4xl font-bold text-gray-900 mb-4">{title}</h1>
+      
+      <p class="text-xl text-gray-600 mb-6">{excerpt}</p>
+      
+      <div class="flex gap-2">
+        {tags.map((tag: string) => (
+          <span class="px-3 py-1 bg-gray-100 text-gray-600 text-sm rounded-full">
+            {tag}
+          </span>
+        ))}
+      </div>
+    </header>
+    
+    <div class="prose prose-lg max-w-none mb-16">
+      <Content />
+    </div>
+    
+    <section class="border-t pt-12">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">About the Author</h2>
+      <div class="bg-gray-50 rounded-lg p-6">
+        <p class="text-gray-700">
+          Revanza is a senior full-stack engineer and project manager helping Indonesian SMEs 
+          transform their operations through data automation, modern dashboards, and system integrations.
+        </p>
+        <div class="mt-4">
+          <a href="/en/about" class="text-blue-600 hover:text-blue-700 font-medium">
+            Learn more about Revanza →
+          </a>
+        </div>
+      </div>
+    </section>
+    
+    <section class="mt-12 bg-blue-50 rounded-lg p-8 text-center">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Need help implementing these ideas?</h2>
+      <p class="text-gray-700 mb-6">
+        Get personalized guidance for your specific business needs.
+      </p>
+      <a href="/en/contact" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
+        Schedule a consultation
+      </a>
+    </section>
+  </article>
+</BaseLayout>

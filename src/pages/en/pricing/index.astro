@@ -1,0 +1,67 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PricingTable from '@/components/PricingTable.astro';
+import FAQ from '@/components/FAQ.astro';
+import BreadCrumbs from '@/components/BreadCrumbs.astro';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/en' },
+  { label: 'Pricing' }
+];
+
+const pricingFAQs = [
+  {
+    question: "What's included in the pricing?",
+    answer: "All prices include end-to-end delivery: requirements gathering, development, testing, deployment, documentation, and handover training. No hidden costs or surprise fees."
+  },
+  {
+    question: "How do payment terms work?",
+    answer: "We typically work with 50% upfront and 50% on completion for projects under Rp 50 million. For larger projects, we can arrange milestone-based payments."
+  },
+  {
+    question: "Can we start with a smaller project?",
+    answer: "Yes! Many clients start with a Dashboard Kickstart or single integration to test our working relationship before committing to larger projects."
+  },
+  {
+    question: "What if our requirements change?",
+    answer: "We use weekly demos to ensure we're building the right thing. Minor adjustments are included. For significant scope changes, we'll provide a transparent change order."
+  }
+];
+---
+
+<BaseLayout 
+  title="Pricing - Transparent Project-Based Rates | Revanza" 
+  description="Simple, transparent pricing for data automation, dashboards, and web app development. Fixed prices, clear timelines, no surprises."
+  canonical="https://revanza.vercel.app/en/pricing/"
+>
+  <div class="mb-8">
+    <BreadCrumbs items={breadcrumbs} />
+  </div>
+  
+  <div class="text-center mb-12">
+    <h1 class="text-4xl font-bold text-gray-900 mb-4">Simple, Transparent Pricing</h1>
+    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+      Fixed project prices with clear deliverables. No hourly billing, no surprises. 
+      Choose a package or let's create a custom solution for your needs.
+    </p>
+  </div>
+  
+  <PricingTable />
+  
+  <section class="mt-20 bg-blue-50 rounded-lg p-12">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Need a custom solution?</h2>
+      <p class="text-gray-600 mb-8">
+        Every business is unique. If our packages don't fit your needs perfectly, 
+        let's discuss a custom solution tailored to your specific requirements.
+      </p>
+      <a href="/en/contact" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
+        Get a custom quote
+      </a>
+    </div>
+  </section>
+  
+  <section class="mt-20">
+    <FAQ faqs={pricingFAQs} />
+  </section>
+</BaseLayout>

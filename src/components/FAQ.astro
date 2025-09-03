@@ -1,0 +1,71 @@
+---
+export interface Props {
+  faqs?: Array<{
+    question: string;
+    answer: string;
+  }>;
+}
+
+const url = new URL(Astro.request.url);
+const locale = url.pathname.startsWith('/id') ? 'id' : 'en';
+
+const { faqs } = Astro.props;
+
+const defaultFAQs = locale === 'en' ? [
+  {
+    question: "How long does a typical project take?",
+    answer: "Project timelines vary by scope. Dashboard projects typically take 2-4 weeks, integrations 2-4 weeks, and full web app modernizations 6-8 weeks. We'll provide a detailed timeline during our initial consultation."
+  },
+  {
+    question: "What technologies do you work with?",
+    answer: "We specialize in Power BI, Tableau, Laravel, Next.js, and various cloud platforms (Azure, AWS). We also work with SQL databases, REST APIs, and modern JavaScript frameworks."
+  },
+  {
+    question: "Do you provide ongoing support?",
+    answer: "Yes, we offer monthly retainer packages (Rp 3-8 million) for ongoing support, maintenance, and minor enhancements. This ensures your systems stay updated and running smoothly."
+  },
+  {
+    question: "Can you work with our existing systems?",
+    answer: "Absolutely. We specialize in integrating with existing systems and databases. We'll assess your current infrastructure and design solutions that work seamlessly with what you have."
+  }
+] : [
+  {
+    question: "Berapa lama proyek biasanya selesai?",
+    answer: "Timeline proyek bervariasi sesuai lingkup. Proyek dashboard biasanya 2-4 minggu, integrasi 2-4 minggu, dan modernisasi aplikasi web 6-8 minggu. Kami akan memberikan timeline detail saat konsultasi awal."
+  },
+  {
+    question: "Teknologi apa saja yang Anda gunakan?",
+    answer: "Kami spesialisasi di Power BI, Tableau, Laravel, Next.js, dan berbagai platform cloud (Azure, AWS). Kami juga bekerja dengan database SQL, REST API, dan framework JavaScript modern."
+  },
+  {
+    question: "Apakah Anda menyediakan dukungan berkelanjutan?",
+    answer: "Ya, kami menawarkan paket retainer bulanan (Rp 3-8 juta) untuk dukungan berkelanjutan, pemeliharaan, dan peningkatan minor. Ini memastikan sistem Anda tetap update dan berjalan lancar."
+  },
+  {
+    question: "Bisakah bekerja dengan sistem yang sudah ada?",
+    answer: "Tentu saja. Kami spesialisasi dalam integrasi dengan sistem dan database yang sudah ada. Kami akan menilai infrastruktur Anda saat ini dan merancang solusi yang bekerja mulus dengan yang Anda miliki."
+  }
+];
+
+const displayFAQs = faqs || defaultFAQs;
+const title = locale === 'en' ? 'Frequently asked questions' : 'Pertanyaan yang sering diajukan';
+---
+
+<section class="py-16">
+  <div class="max-w-3xl mx-auto">
+    <h2 class="text-2xl font-bold text-gray-900 text-center mb-12">{title}</h2>
+    
+    <div class="space-y-8">
+      {displayFAQs.map((faq, index) => (
+        <div class="pb-8 border-b border-gray-200 last:border-0">
+          <h3 class="text-lg font-semibold text-gray-900 mb-3">
+            {faq.question}
+          </h3>
+          <p class="text-gray-600 leading-relaxed">
+            {faq.answer}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

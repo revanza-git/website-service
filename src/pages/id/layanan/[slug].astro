@@ -1,0 +1,116 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BreadCrumbs from '@/components/BreadCrumbs.astro';
+import FAQ from '@/components/FAQ.astro';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map(service => ({
+    params: { slug: service.slug },
+    props: { service }
+  }));
+}
+
+export const prerender = true;
+
+const { service } = Astro.props;
+const { title, summary, deliverables, outcomes, timeline, price_from_idr, faqs } = service.data;
+const { Content } = await service.render();
+
+const breadcrumbs = [
+  { label: 'Beranda', href: '/id' },
+  { label: 'Layanan', href: '/id/layanan' },
+  { label: title }
+];
+
+const formatPrice = (price: number) => {
+  return new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0
+  }).format(price);
+};
+---
+
+<BaseLayout 
+  title={`${title} | Revanza`}
+  description={summary}
+  canonical={`https://revanza.vercel.app/id/layanan/${service.slug}/`}
+>
+  <div class="mb-8">
+    <BreadCrumbs items={breadcrumbs} />
+  </div>
+  
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl font-bold text-gray-900 mb-4">{title}</h1>
+    <p class="text-xl text-gray-600 mb-8">{summary}</p>
+    
+    <div class="grid gap-8 md:grid-cols-3 mb-12">
+      <div class="bg-gray-50 rounded-lg p-6">
+        <h3 class="text-sm font-medium text-gray-500 mb-1">Timeline</h3>
+        <p class="text-2xl font-bold text-gray-900">{timeline}</p>
+      </div>
+      <div class="bg-gray-50 rounded-lg p-6">
+        <h3 class="text-sm font-medium text-gray-500 mb-1">Mulai dari</h3>
+        <p class="text-2xl font-bold text-gray-900">{formatPrice(price_from_idr)}</p>
+      </div>
+      <div class="bg-gray-50 rounded-lg p-6">
+        <h3 class="text-sm font-medium text-gray-500 mb-1">Pengiriman</h3>
+        <p class="text-2xl font-bold text-gray-900">End-to-end</p>
+      </div>
+    </div>
+    
+    <div class="prose prose-lg max-w-none mb-12">
+      <Content />
+    </div>
+    
+    <div class="grid gap-12 md:grid-cols-2 mb-12">
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">Deliverables</h2>
+        <ul class="space-y-3">
+          {deliverables.map((item: string) => (
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="text-gray-700">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">Hasil yang Diharapkan</h2>
+        <ul class="space-y-3">
+          {outcomes.map((item: string) => (
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-blue-500 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+              <span class="text-gray-700">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    
+    {faqs && faqs.length > 0 && (
+      <section class="mt-16">
+        <h2 class="text-2xl font-bold text-gray-900 mb-8">Pertanyaan yang Sering Diajukan</h2>
+        <FAQ faqs={faqs.map((faq: { q: string; a: string }) => ({ question: faq.q, answer: faq.a }))} />
+      </section>
+    )}
+    
+    <section class="mt-16 bg-blue-50 rounded-lg p-12 text-center">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Siap untuk memulai?</h2>
+      <p class="text-gray-600 mb-8">
+        Mari diskusikan bagaimana {title.toLowerCase()} bisa mentransformasi bisnis Anda.
+      </p>
+      <a href="/id/kontak" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
+        Dapatkan konsultasi gratis
+      </a>
+    </section>
+  </div>
+</BaseLayout>

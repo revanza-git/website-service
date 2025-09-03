@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import LeadForm from '@/components/LeadForm.astro';
+import BreadCrumbs from '@/components/BreadCrumbs.astro';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/en' },
+  { label: 'Contact' }
+];
+---
+
+<BaseLayout 
+  title="Contact Us | Revanza" 
+  description="Get in touch with us for data automation, dashboard development, and system integration services. Free 30-minute consultation available."
+  canonical="https://revanza.vercel.app/en/contact/"
+>
+  <div class="mb-8">
+    <BreadCrumbs items={breadcrumbs} />
+  </div>
+  
+  <LeadForm />
+</BaseLayout>

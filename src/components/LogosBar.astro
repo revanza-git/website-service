@@ -1,0 +1,48 @@
+---
+export interface Props {
+  logos?: Array<{
+    name: string;
+    src?: string;
+  }>;
+  title?: string;
+}
+
+const { logos = [], title } = Astro.props;
+
+// Default logos if none provided
+const defaultLogos: Array<{ name: string; src?: string }> = [
+  { name: 'Power BI' },
+  { name: 'Tableau' },
+  { name: 'Laravel' },
+  { name: 'Next.js' },
+  { name: 'Azure' },
+  { name: 'AWS' }
+];
+
+const displayLogos = logos.length > 0 ? logos : defaultLogos;
+---
+
+<section class="bg-gray-50 py-12">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    {title && (
+      <p class="text-center text-sm font-medium text-gray-600 mb-8">{title}</p>
+    )}
+    <div class="flex flex-wrap items-center justify-center gap-8 md:gap-12">
+      {displayLogos.map((logo) => (
+        logo.src ? (
+          <img
+            src={logo.src}
+            alt={logo.name}
+            class="h-8 md:h-10 grayscale opacity-70 hover:opacity-100 transition-opacity"
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <div class="text-lg md:text-xl font-semibold text-gray-400 hover:text-gray-600 transition-colors">
+            {logo.name}
+          </div>
+        )
+      ))}
+    </div>
+  </div>
+</section>

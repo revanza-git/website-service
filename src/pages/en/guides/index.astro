@@ -1,0 +1,87 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BreadCrumbs from '@/components/BreadCrumbs.astro';
+import { getCollection } from 'astro:content';
+
+const guides = await getCollection('guides');
+const sortedGuides = guides.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const breadcrumbs = [
+  { label: 'Home', href: '/en' },
+  { label: 'Guides' }
+];
+---
+
+<BaseLayout 
+  title="Guides & Resources for Indonesian SMEs | Revanza" 
+  description="Practical guides and insights on data automation, dashboards, and digital transformation for Indonesian businesses."
+  canonical="https://revanza.vercel.app/en/guides/"
+>
+  <div class="mb-8">
+    <BreadCrumbs items={breadcrumbs} />
+  </div>
+  
+  <div class="text-center mb-12">
+    <h1 class="text-4xl font-bold text-gray-900 mb-4">Guides & Resources</h1>
+    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+      Practical insights and best practices to help you make informed decisions 
+      about your digital transformation journey.
+    </p>
+  </div>
+  
+  <div class="grid gap-8 max-w-4xl mx-auto">
+    {sortedGuides.map(guide => (
+      <article class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+        <div class="flex items-center gap-4 text-sm text-gray-500 mb-3">
+          <time datetime={guide.data.date.toISOString()}>
+            {guide.data.date.toLocaleDateString('en-US', { 
+              year: 'numeric', 
+              month: 'long', 
+              day: 'numeric' 
+            })}
+          </time>
+          <span>•</span>
+          <span>{guide.data.readingTime}</span>
+        </div>
+        
+        <h2 class="text-2xl font-semibold text-gray-900 mb-3">
+          <a href={`/en/guides/${guide.slug}`} class="hover:text-blue-600 transition-colors">
+            {guide.data.title}
+          </a>
+        </h2>
+        
+        <p class="text-gray-600 mb-4">{guide.data.excerpt}</p>
+        
+        <div class="flex items-center justify-between">
+          <div class="flex gap-2">
+            {guide.data.tags.slice(0, 3).map((tag: string) => (
+              <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">
+                {tag}
+              </span>
+            ))}
+          </div>
+          
+          <a 
+            href={`/en/guides/${guide.slug}`} 
+            class="text-blue-600 hover:text-blue-700 font-medium text-sm inline-flex items-center"
+          >
+            Read more
+            <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+  
+  <section class="mt-20 bg-gray-50 rounded-lg p-12 text-center">
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">Have questions?</h2>
+    <p class="text-gray-600 mb-8">
+      Let's discuss your specific challenges and how we can help.
+    </p>
+    <a href="/en/contact" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
+      Get personalized advice
+    </a>
+  </section>
+</BaseLayout>

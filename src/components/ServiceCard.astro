@@ -1,0 +1,56 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+export interface Props {
+  entry: CollectionEntry<'services'>;
+  locale?: 'en' | 'id';
+}
+
+const { entry, locale = 'en' } = Astro.props;
+const { title, summary, deliverables, price_from_idr } = entry.data;
+
+const priceLabel = locale === 'en' ? 'From' : 'Mulai';
+const learnMoreLabel = locale === 'en' ? 'Learn more' : 'Pelajari lebih lanjut';
+
+const formatPrice = (price: number) => {
+  return new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0
+  }).format(price);
+};
+
+const serviceHref = locale === 'en' 
+  ? `/en/services/${entry.slug}` 
+  : `/id/layanan/${entry.slug}`;
+---
+
+<div class="bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow p-6">
+  <h3 class="text-xl font-semibold text-gray-900 mb-3">{title}</h3>
+  <p class="text-gray-600 mb-4">{summary}</p>
+  
+  <div class="mb-4">
+    <p class="text-sm font-medium text-gray-900 mb-2">Key deliverables:</p>
+    <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
+      {deliverables.slice(0, 3).map((item: string) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </div>
+  
+  <div class="flex items-center justify-between mt-6">
+    <p class="text-lg font-semibold text-gray-900">
+      {priceLabel} {formatPrice(price_from_idr)}
+    </p>
+    <a 
+      href={serviceHref} 
+      class="text-blue-600 hover:text-blue-700 font-medium text-sm inline-flex items-center"
+    >
+      {learnMoreLabel}
+      <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+    </a>
+  </div>
+</div>

@@ -1,0 +1,87 @@
+---
+const url = new URL(Astro.request.url);
+const locale = url.pathname.startsWith('/id') ? 'id' : 'en';
+
+const title = locale === 'en' ? 'How we work' : 'Cara kami bekerja';
+const subtitle = locale === 'en' 
+  ? 'A transparent, collaborative process from start to finish' 
+  : 'Proses transparan dan kolaboratif dari awal hingga akhir';
+
+const steps = locale === 'en' ? [
+  {
+    number: '01',
+    title: 'Discovery',
+    description: 'We analyze your current systems, understand your goals, and identify quick wins.'
+  },
+  {
+    number: '02',
+    title: 'Proposal',
+    description: 'Clear scope, timeline, and fixed pricing. No surprises, no hidden costs.'
+  },
+  {
+    number: '03',
+    title: 'Weekly Demos',
+    description: 'See progress every week. Provide feedback early and often.'
+  },
+  {
+    number: '04',
+    title: 'Handover',
+    description: 'Complete documentation, training, and knowledge transfer to your team.'
+  },
+  {
+    number: '05',
+    title: 'Support (Optional)',
+    description: 'Monthly retainer for ongoing maintenance and enhancements.'
+  }
+] : [
+  {
+    number: '01',
+    title: 'Discovery',
+    description: 'Kami analisis sistem Anda saat ini, pahami tujuan Anda, dan identifikasi quick wins.'
+  },
+  {
+    number: '02',
+    title: 'Proposal',
+    description: 'Lingkup, timeline, dan harga tetap yang jelas. Tanpa kejutan, tanpa biaya tersembunyi.'
+  },
+  {
+    number: '03',
+    title: 'Demo Mingguan',
+    description: 'Lihat progress setiap minggu. Berikan feedback sedini mungkin.'
+  },
+  {
+    number: '04',
+    title: 'Serah Terima',
+    description: 'Dokumentasi lengkap, pelatihan, dan transfer pengetahuan ke tim Anda.'
+  },
+  {
+    number: '05',
+    title: 'Dukungan (Opsional)',
+    description: 'Retainer bulanan untuk pemeliharaan dan peningkatan berkelanjutan.'
+  }
+];
+---
+
+<section class="py-16">
+  <div class="text-center mb-12">
+    <h2 class="text-3xl font-bold text-gray-900 mb-4">{title}</h2>
+    <p class="text-lg text-gray-600">{subtitle}</p>
+  </div>
+  
+  <div class="relative">
+    <!-- Connection line (desktop only) -->
+    <div class="hidden lg:block absolute top-10 left-0 right-0 h-0.5 bg-gray-200"></div>
+    
+    <div class="grid gap-8 lg:grid-cols-5 relative">
+      {steps.map((step, index) => (
+        <div class="text-center relative">
+          <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-white border-4 border-blue-600 relative z-10 mb-4">
+            <span class="text-2xl font-bold text-blue-600">{step.number}</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">{step.title}</h3>
+          <p class="text-sm text-gray-600">{step.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

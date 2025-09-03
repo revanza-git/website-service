@@ -1,212 +1,105 @@
 ---
-import Button from "../../components/button.astro";
-import Badge from "../../components/Badge.astro";
-import PricingCard from "../../components/PricingCard.astro";
-import Layout from "../../layouts/main.astro";
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/Hero.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import CaseStudyCard from '@/components/CaseStudyCard.astro';
+import PricingTable from '@/components/PricingTable.astro';
+import FAQ from '@/components/FAQ.astro';
+import ProcessSteps from '@/components/ProcessSteps.astro';
+import LogosBar from '@/components/LogosBar.astro';
+import { getCollection } from 'astro:content';
+import { generateProfessionalServiceSchema, generateFAQSchema } from '@/utils/seo';
 
-const locale: 'en' | 'id' = 'id';
+const services = await getCollection('services');
+const cases = (await getCollection('caseStudies')).slice(0, 3);
 
-const jsonLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Revanza - Automasi Data AI & Dashboard Power BI",
-  "url": "https://astro-aria.vercel.app/id",
-  "logo": "https://astro-aria.vercel.app/assets/images/logo.png",
-  "sameAs": [
-    "https://www.linkedin.com/in/revanza",
-    "https://github.com/revanza-git"
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Jakarta",
-    "addressCountry": "ID"
+const defaultFAQs = [
+  {
+    question: "Berapa lama proyek biasanya selesai?",
+    answer: "Timeline proyek bervariasi sesuai lingkup. Proyek dashboard biasanya 2-4 minggu, integrasi 2-4 minggu, dan modernisasi aplikasi web 6-8 minggu. Kami akan memberikan timeline detail saat konsultasi awal."
   },
-  "description": "Layanan automasi data bertenaga AI dan dashboard Power BI untuk bisnis Jakarta. Kurangi waktu laporan hingga 80% dalam 2-3 minggu.",
-  "areaServed": {
-    "@type": "Place",
-    "name": "Jakarta, Indonesia"
+  {
+    question: "Teknologi apa saja yang Anda gunakan?",
+    answer: "Kami spesialisasi di Power BI, Tableau, Laravel, Next.js, dan berbagai platform cloud (Azure, AWS). Kami juga bekerja dengan database SQL, REST API, dan framework JavaScript modern."
   },
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Paket Layanan Automasi Data",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Paket Starter",
-          "description": "Setup Power BI dasar dan migrasi Excel ke Power BI"
-        },
-        "price": "10000000-15000000",
-        "priceCurrency": "IDR"
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Paket Growth",
-          "description": "Dashboard tingkat lanjut dengan automasi data pipeline"
-        },
-        "price": "25000000-35000000",
-        "priceCurrency": "IDR"
-      }
-    ]
+  {
+    question: "Apakah Anda menyediakan dukungan berkelanjutan?",
+    answer: "Ya, kami menawarkan paket retainer bulanan (Rp 3-8 juta) untuk dukungan berkelanjutan, pemeliharaan, dan peningkatan minor. Ini memastikan sistem Anda tetap update dan berjalan lancar."
+  },
+  {
+    question: "Bisakah bekerja dengan sistem yang sudah ada?",
+    answer: "Tentu saja. Kami spesialisasi dalam integrasi dengan sistem dan database yang sudah ada. Kami akan menilai infrastruktur Anda saat ini dan merancang solusi yang bekerja mulus dengan yang Anda miliki."
   }
+];
+
+const professionalServiceSchema = generateProfessionalServiceSchema({
+  description: 'Otomasi data, dashboard, dan integrasi API untuk UKM Indonesia'
 });
+const faqSchema = generateFAQSchema(defaultFAQs);
+
+const jsonLd = [professionalServiceSchema, faqSchema];
 ---
 
-<Layout 
-  title="Automasi Data AI & Dashboard Power BI - Solusi Bisnis Jakarta" 
-  description="Hentikan pemborosan 20+ jam bulanan untuk laporan Excel yang mudah rusak. Saya gabungkan pengalaman enterprise 8+ tahun dengan tools AI untuk membangun automasi Power BI yang benar-benar digunakan tim finance Anda."
+<BaseLayout 
+  title="Otomasi data & integrasi untuk UKM Indonesia | Revanza" 
+  description="Pipeline, dashboard, modernisasi Excel→aplikasi web, dan integrasi API. Transformasi bisnis Anda dengan otomasi data dan aplikasi web modern." 
+  canonical="https://revanza.vercel.app/id/"
   jsonLd={jsonLd}
 >
-  <main id="main-content">
-  <!-- Hero Section -->
-  <div class="relative z-20 w-full max-w-4xl mx-auto mt-16 px-7 md:mt-24 lg:mt-32 xl:px-0">
-    <div class="text-center">
-      <h1 class="mb-6 text-4xl font-bold leading-tight md:text-5xl lg:text-6xl dark:text-white">
-        Automasi Data AI & Dashboard Power BI untuk Bisnis Jakarta
-      </h1>
-      
-      <p class="mb-8 text-lg text-neutral-600 dark:text-neutral-400 max-w-3xl mx-auto">
-        Hentikan pemborosan 20+ jam bulanan untuk laporan Excel yang mudah rusak. Saya gabungkan pengalaman enterprise 8+ tahun dengan tools AI (Claude, Lovable, Copilot) untuk membangun automasi Power BI yang benar-benar digunakan tim finance Anda.
-      </p>
+  <Hero 
+    title="Otomasi data, dashboard modern, dan integrasi API—untuk UKM Indonesia." 
+    subtitle="Akhiri Excel ganda, modernkan aplikasi, atau hubungkan sistem dalam hitungan minggu." 
+    ctaPrimaryText="Konsultasi 30 menit gratis" 
+    ctaPrimaryHref="/id/kontak" 
+    ctaSecondaryText="Lihat harga" 
+    ctaSecondaryHref="/id/harga" 
+  />
+  
+  <LogosBar title="Teknologi yang kami gunakan" />
 
-      <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-        <Button text="Audit Gratis 10 Poin (Pengiriman 48 jam)" link="/id/contact" />
-        <Button text="Lihat Paket & Harga" link="/id/services" />
-      </div>
-
-      <!-- KPI Badges -->
-      <div class="flex flex-wrap gap-4 justify-center">
-        <Badge text="Rp 1,9M terhindar" />
-        <Badge text="80+ jam/bulan tersimpan" />
-        <Badge text="5+ pipeline & 100+ tabel" />
-        <Badge text="95% tepat waktu" />
-      </div>
-    </div>
-  </div>
-
-  <!-- Services Preview -->
-  <div class="relative z-20 w-full max-w-6xl mx-auto mt-24 px-7 xl:px-0">
-    <h2 class="text-3xl font-bold text-center mb-12 dark:text-white">Pilih Paket Pertumbuhan Anda</h2>
-    
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      <PricingCard 
-        title="Starter"
-        price="Rp 10–15M"
-        subtitle="Sempurna untuk bisnis kecil"
-        bullets={["Setup Power BI dasar", "Migrasi Excel ke Power BI", "Automasi dasar", "Pengiriman 2 minggu"]}
-        ctaLabel="Audit Gratis 10 Poin"
-        ctaHref="/id/contact"
-        locale={locale}
-      />
-      
-      <PricingCard 
-        title="Growth"
-        price="Rp 25–35M"
-        subtitle="Untuk enterprise yang berkembang"
-        bullets={["Dashboard tingkat lanjut", "Automasi data pipeline", "Integrasi multi-sumber", "Training termasuk"]}
-        ctaLabel="Diskusi 20 Menit"
-        ctaHref="/id/contact"
-        highlight={true}
-        badge="Paling Populer"
-        locale={locale}
-      />
-      
-      <PricingCard 
-        title="Enterprise"
-        subtitle="Transformasi menyeluruh"
-        custom={true}
-        bullets={[
-          "Paket otomasi lengkap",
-          "Analitik real-time",
-          "Integrasi kustom",
-          "Dukungan berkelanjutan"
-        ]}
-        ctaLabel="Minta Penawaran Kustom"
-        ctaHref="/id/contact?plan=enterprise&ref=pricing"
-        footnote="Harga final setelah diskusi 20 menit."
-        locale={locale}
-      />
-      
-      <PricingCard 
-        title="Ops Care"
-        price="Rp 3–8M/bulan"
-        subtitle="Pemeliharaan berkelanjutan"
-        bullets={["Optimasi bulanan", "Monitoring performa", "Resolusi masalah", "Update sistem"]}
-        ctaLabel="Pelajari Lebih Lanjut"
-        ctaHref="/id/services"
-        locale={locale}
-      />
-    </div>
-    
-    <p class="mt-8 text-center text-xs text-neutral-400 max-w-4xl mx-auto">
-      Paket Enterprise bergantung pada ruang lingkup. Faktor harga: jumlah sumber data, halaman/KPI, frekuensi refresh, keamanan (RLS/VPN), integrasi (SAP/ERP/API), pembersihan data.
-    </p>
-  </div>
-
-  <!-- AI-Powered Workflow Section -->
-  <div class="relative z-20 w-full max-w-4xl mx-auto mt-24 px-7 xl:px-0">
+  <section class="mt-20">
     <div class="text-center mb-12">
-      <h2 class="text-3xl font-bold mb-6 dark:text-white">Alur Kerja Pengembangan Bertenaga AI</h2>
-      <p class="text-lg text-neutral-600 dark:text-neutral-400">
-        Saya memanfaatkan Claude, Lovable, dan GitHub Copilot setiap hari untuk memberikan solusi yang lebih cepat dan andal.
-      </p>
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">Layanan Kami</h2>
+      <p class="text-lg text-gray-600">Transformasi bisnis Anda dengan solusi digital modern</p>
     </div>
-    
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <div class="text-center">
-        <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
-          <span class="text-2xl" aria-hidden="true">🤖</span>
-        </div>
-        <h3 class="text-xl font-semibold mb-2 dark:text-white">Claude AI</h3>
-        <p class="text-neutral-600 dark:text-neutral-400">Penalaran tingkat lanjut untuk logika bisnis kompleks dan transformasi data.</p>
-      </div>
-      
-      <div class="text-center">
-        <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
-          <span class="text-2xl" aria-hidden="true">⚡</span>
-        </div>
-        <h3 class="text-xl font-semibold mb-2 dark:text-white">Lovable</h3>
-        <p class="text-neutral-600 dark:text-neutral-400">Prototyping cepat dan pengembangan UI untuk iterasi yang lebih cepat.</p>
-      </div>
-      
-      <div class="text-center">
-        <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
-          <span class="text-2xl" aria-hidden="true">👨‍💻</span>
-        </div>
-        <h3 class="text-xl font-semibold mb-2 dark:text-white">GitHub Copilot</h3>
-        <p class="text-neutral-600 dark:text-neutral-400">Penyelesaian kode dan optimasi untuk solusi tingkat enterprise.</p>
-      </div>
+    <div class="grid gap-6 md:grid-cols-3">
+      {services.map(s => <ServiceCard entry={s} locale="id" />)}
     </div>
-  </div>
+  </section>
+  
+  <ProcessSteps />
 
-  <!-- Case Study Teasers -->
-  <div class="relative z-20 w-full max-w-4xl mx-auto mt-24 px-7 xl:px-0 mb-24">
-    <h2 class="text-3xl font-bold text-center mb-12 dark:text-white">Hasil Nyata dari Proyek Nyata</h2>
-    
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <div class="p-6 rounded-2xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900">
-        <h3 class="text-xl font-semibold mb-3 dark:text-white">Transformasi Sektor Energi</h3>
-        <p class="text-neutral-600 dark:text-neutral-400 mb-4">
-          Membantu Pertamina Subholding mengotomatisasi proses pelaporan mereka, mengurangi kerja manual sebesar 75% dan meningkatkan akurasi data.
-        </p>
-        <a href="/case-studies/energy-pertamina" class="text-blue-500 hover:text-blue-600 font-medium">
-          Baca studi kasus →
-        </a>
-      </div>
-      
-      <div class="p-6 rounded-2xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900">
-        <h3 class="text-xl font-semibold mb-3 dark:text-white">Platform Analitik Asuransi</h3>
-        <p class="text-neutral-600 dark:text-neutral-400 mb-4">
-          Membangun dashboard Power BI komprehensif untuk Equity Life, memungkinkan pelacakan polis real-time dan penilaian risiko.
-        </p>
-        <a href="/case-studies/insurance-equitylife" class="text-blue-500 hover:text-blue-600 font-medium">
-          Baca studi kasus →
-        </a>
-      </div>
+  <section class="mt-20">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">Studi Kasus Unggulan</h2>
+      <p class="text-lg text-gray-600">Hasil nyata untuk bisnis nyata</p>
     </div>
-  </div>
-  </main>
-</Layout>
+    <div class="grid gap-6 md:grid-cols-3">
+      {cases.map(c => <CaseStudyCard entry={c} locale="id" />)}
+    </div>
+    <div class="text-center mt-8">
+      <a href="/id/studi-kasus" class="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
+        Lihat semua studi kasus
+        <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="mt-20">
+    <PricingTable />
+  </section>
+
+  <section class="mt-20">
+    <FAQ faqs={defaultFAQs} />
+  </section>
+  
+  <section class="mt-20 bg-gray-900 text-white rounded-lg p-12 text-center">
+    <h2 class="text-3xl font-bold mb-4">Siap mentransformasi bisnis Anda?</h2>
+    <p class="text-lg mb-8">Mari diskusikan bagaimana kami bisa membantu Anda otomasi, modernisasi, dan scale.</p>
+    <a href="/id/kontak" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-gray-900 bg-white hover:bg-gray-100">
+      Dapatkan konsultasi gratis
+    </a>
+  </section>
+</BaseLayout>

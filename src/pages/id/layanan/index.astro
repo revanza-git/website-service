@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import BreadCrumbs from '@/components/BreadCrumbs.astro';
+import { getCollection } from 'astro:content';
+
+const services = await getCollection('services');
+
+const breadcrumbs = [
+  { label: 'Beranda', href: '/id' },
+  { label: 'Layanan' }
+];
+---
+
+<BaseLayout 
+  title="Layanan Kami - Otomasi Data & Pengembangan Web | Revanza" 
+  description="Transformasi bisnis Anda dengan layanan otomasi data, pengembangan dashboard, modernisasi aplikasi web, dan integrasi sistem kami."
+  canonical="https://revanza.vercel.app/id/layanan/"
+>
+  <div class="mb-8">
+    <BreadCrumbs items={breadcrumbs} />
+  </div>
+  
+  <div class="text-center mb-12">
+    <h1 class="text-4xl font-bold text-gray-900 mb-4">Layanan Kami</h1>
+    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+      Kami membantu UKM Indonesia mentransformasi operasi mereka dengan solusi data modern 
+      dan aplikasi web. Harga tetap, timeline jelas, hasil terbukti.
+    </p>
+  </div>
+  
+  <div class="grid gap-8">
+    {services.map(service => (
+      <div class="max-w-4xl mx-auto w-full">
+        <ServiceCard entry={service} locale="id" />
+      </div>
+    ))}
+  </div>
+  
+  <section class="mt-20 bg-gray-50 rounded-lg p-12 text-center">
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">Tidak yakin layanan mana yang Anda butuhkan?</h2>
+    <p class="text-gray-600 mb-8">
+      Mari diskusikan tantangan Anda dan kami akan merekomendasikan solusi terbaik untuk bisnis Anda.
+    </p>
+    <a href="/id/kontak" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
+      Dapatkan konsultasi gratis
+    </a>
+  </section>
+</BaseLayout>

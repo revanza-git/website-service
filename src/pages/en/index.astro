@@ -1,0 +1,103 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/Hero.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import CaseStudyCard from '@/components/CaseStudyCard.astro';
+import PricingTable from '@/components/PricingTable.astro';
+import FAQ from '@/components/FAQ.astro';
+import ProcessSteps from '@/components/ProcessSteps.astro';
+import LogosBar from '@/components/LogosBar.astro';
+import { getCollection } from 'astro:content';
+import { generateProfessionalServiceSchema, generateFAQSchema } from '@/utils/seo';
+
+const services = await getCollection('services');
+const cases = (await getCollection('caseStudies')).slice(0, 3);
+
+const defaultFAQs = [
+  {
+    question: "How long does a typical project take?",
+    answer: "Project timelines vary by scope. Dashboard projects typically take 2-4 weeks, integrations 2-4 weeks, and full web app modernizations 6-8 weeks. We'll provide a detailed timeline during our initial consultation."
+  },
+  {
+    question: "What technologies do you work with?",
+    answer: "We specialize in Power BI, Tableau, Laravel, Next.js, and various cloud platforms (Azure, AWS). We also work with SQL databases, REST APIs, and modern JavaScript frameworks."
+  },
+  {
+    question: "Do you provide ongoing support?",
+    answer: "Yes, we offer monthly retainer packages (Rp 3-8 million) for ongoing support, maintenance, and minor enhancements. This ensures your systems stay updated and running smoothly."
+  },
+  {
+    question: "Can you work with our existing systems?",
+    answer: "Absolutely. We specialize in integrating with existing systems and databases. We'll assess your current infrastructure and design solutions that work seamlessly with what you have."
+  }
+];
+
+const professionalServiceSchema = generateProfessionalServiceSchema({});
+const faqSchema = generateFAQSchema(defaultFAQs);
+
+const jsonLd = [professionalServiceSchema, faqSchema];
+---
+
+<BaseLayout 
+  title="Data automation & integrations for Indonesian SMEs | Revanza" 
+  description="Pipelines, dashboards, Excel→Web app modernization, and API integrations. Transform your business with data automation and modern web applications." 
+  canonical="https://revanza.vercel.app/en/"
+  jsonLd={jsonLd}
+>
+  <Hero 
+    title="Data automation, modern dashboards, and API integrations—for Indonesian SMEs." 
+    subtitle="Stop spreadsheet chaos, ship a modern web app, or connect your systems in weeks." 
+    ctaPrimaryText="Get a free 30‑min consult" 
+    ctaPrimaryHref="/en/contact" 
+    ctaSecondaryText="See pricing" 
+    ctaSecondaryHref="/en/pricing" 
+  />
+  
+  <LogosBar title="Technologies we work with" />
+
+  <section class="mt-20">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">Our Services</h2>
+      <p class="text-lg text-gray-600">Transform your business with modern digital solutions</p>
+    </div>
+    <div class="grid gap-6 md:grid-cols-3">
+      {services.map(s => <ServiceCard entry={s} locale="en" />)}
+    </div>
+  </section>
+  
+  <ProcessSteps />
+
+  <section class="mt-20">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">Featured Case Studies</h2>
+      <p class="text-lg text-gray-600">Real results for real businesses</p>
+    </div>
+    <div class="grid gap-6 md:grid-cols-3">
+      {cases.map(c => <CaseStudyCard entry={c} locale="en" />)}
+    </div>
+    <div class="text-center mt-8">
+      <a href="/en/case-studies" class="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
+        View all case studies
+        <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="mt-20">
+    <PricingTable />
+  </section>
+
+  <section class="mt-20">
+    <FAQ faqs={defaultFAQs} />
+  </section>
+  
+  <section class="mt-20 bg-gray-900 text-white rounded-lg p-12 text-center">
+    <h2 class="text-3xl font-bold mb-4">Ready to transform your business?</h2>
+    <p class="text-lg mb-8">Let's discuss how we can help you automate, modernize, and scale.</p>
+    <a href="/en/contact" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-gray-900 bg-white hover:bg-gray-100">
+      Get a free consultation
+    </a>
+  </section>
+</BaseLayout>

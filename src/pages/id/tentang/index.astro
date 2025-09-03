@@ -1,0 +1,70 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BreadCrumbs from '@/components/BreadCrumbs.astro';
+
+const breadcrumbs = [
+  { label: 'Beranda', href: '/id' },
+  { label: 'Tentang' }
+];
+---
+
+<BaseLayout 
+  title="Tentang | Revanza" 
+  description="Pelajari tentang Revanza, agensi freelance solo yang membantu UKM Indonesia dengan otomasi data, dashboard, dan integrasi sistem."
+  canonical="https://revanza.vercel.app/id/tentang/"
+>
+  <div class="mb-8">
+    <BreadCrumbs items={breadcrumbs} />
+  </div>
+  
+  <div class="max-w-3xl mx-auto">
+    <h1 class="text-4xl font-bold text-gray-900 mb-8">Tentang Revanza</h1>
+    
+    <div class="prose prose-lg text-gray-600">
+      <p>
+        Saya Revanza, senior full-stack engineer dan project manager berbasis di Indonesia. 
+        Saya spesialisasi dalam membantu UKM mentransformasi operasi mereka melalui otomasi data, 
+        dashboard modern, dan integrasi sistem yang mulus.
+      </p>
+      
+      <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-4">Misi Saya</h2>
+      <p>
+        Memberdayakan bisnis Indonesia dengan solusi teknologi kelas dunia yang sama 
+        yang digunakan perusahaan Fortune 500, namun dengan biaya dan kompleksitas yang jauh lebih rendah.
+      </p>
+      
+      <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-4">Mengapa Bekerja Dengan Saya?</h2>
+      <ul class="space-y-3">
+        <li>
+          <strong>Harga Tetap:</strong> Tidak ada kejutan billing per jam. Anda tahu persis berapa yang akan Anda bayar di awal.
+        </li>
+        <li>
+          <strong>Pengiriman Cepat:</strong> Sebagian besar proyek selesai dalam 2-8 minggu, bukan berbulan-bulan.
+        </li>
+        <li>
+          <strong>Kepemilikan Penuh:</strong> Anda memiliki 100% kode dan kekayaan intelektual.
+        </li>
+        <li>
+          <strong>Tanpa Lock-in:</strong> Dibangun dengan teknologi standar yang bisa dipelihara developer mana pun.
+        </li>
+      </ul>
+      
+      <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-4">Pengalaman</h2>
+      <p>
+        Dengan pengalaman lebih dari satu dekade di sektor energi, asuransi, dan telekomunikasi, 
+        saya telah menghadirkan solusi yang menghemat jutaan rupiah biaya operasional dan ribuan 
+        jam kerja staf per tahun.
+      </p>
+    </div>
+    
+    <section class="mt-16 bg-gray-50 rounded-lg p-12 text-center">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Mari bekerja bersama</h2>
+      <p class="text-gray-600 mb-8">
+        Siap mentransformasi bisnis Anda dengan teknologi modern?
+      </p>
+      <a href="/id/kontak" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
+        Mulai percakapan
+      </a>
+    </section>
+  </div>
+</BaseLayout>

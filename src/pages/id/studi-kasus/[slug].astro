@@ -1,0 +1,107 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BreadCrumbs from '@/components/BreadCrumbs.astro';
+import Testimonial from '@/components/Testimonial.astro';
+
+export async function getStaticPaths() {
+  const caseStudies = await getCollection('caseStudies');
+  return caseStudies.map(study => ({
+    params: { slug: study.slug },
+    props: { study }
+  }));
+}
+
+export const prerender = true;
+
+const { study } = Astro.props;
+const { client, industry, year, context, problem, solution, impact, timeline, stack, testimonial } = study.data;
+const { Content } = await study.render();
+
+const breadcrumbs = [
+  { label: 'Beranda', href: '/id' },
+  { label: 'Studi Kasus', href: '/id/studi-kasus' },
+  { label: client }
+];
+---
+
+<BaseLayout 
+  title={`Studi Kasus ${client} | Revanza`}
+  description={problem}
+  canonical={`https://revanza.vercel.app/id/studi-kasus/${study.slug}/`}
+>
+  <div class="mb-8">
+    <BreadCrumbs items={breadcrumbs} />
+  </div>
+  
+  <article class="max-w-4xl mx-auto">
+    <header class="mb-12">
+      <div class="flex items-center gap-4 text-sm text-gray-500 mb-4">
+        <span>{industry}</span>
+        <span>•</span>
+        <span>{year}</span>
+        <span>•</span>
+        <span>{timeline}</span>
+      </div>
+      <h1 class="text-4xl font-bold text-gray-900 mb-4">{client}</h1>
+      <p class="text-xl text-gray-600">{context}</p>
+    </header>
+    
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Tantangan</h2>
+      <p class="text-lg text-gray-700">{problem}</p>
+    </section>
+    
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Solusi Kami</h2>
+      <p class="text-lg text-gray-700">{solution}</p>
+    </section>
+    
+    <section class="mb-12 bg-blue-50 rounded-lg p-8">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6">Hasil Utama</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        {impact.map((result: string) => (
+          <div class="flex items-start">
+            <svg class="w-6 h-6 text-blue-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <p class="text-gray-700">{result}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+    
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Teknologi yang Digunakan</h2>
+      <div class="flex flex-wrap gap-3">
+        {stack.map((tech: string) => (
+          <span class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium">
+            {tech}
+          </span>
+        ))}
+      </div>
+    </section>
+    
+    <div class="prose prose-lg max-w-none mb-12">
+      <Content />
+    </div>
+    
+    {testimonial && (
+      <section class="mb-12">
+        <Testimonial 
+          quote={testimonial.quote}
+          name={testimonial.name}
+          role={testimonial.role}
+        />
+      </section>
+    )}
+    
+    <section class="mt-16 bg-gray-900 text-white rounded-lg p-12 text-center">
+      <h2 class="text-2xl font-bold mb-4">Siap mencapai hasil serupa?</h2>
+      <p class="mb-8">Mari diskusikan bagaimana kami bisa membantu mentransformasi bisnis Anda.</p>
+      <a href="/id/kontak" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-gray-900 bg-white hover:bg-gray-100">
+        Mulai transformasi Anda
+      </a>
+    </section>
+  </article>
+</BaseLayout>

@@ -1,0 +1,67 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PricingTable from '@/components/PricingTable.astro';
+import FAQ from '@/components/FAQ.astro';
+import BreadCrumbs from '@/components/BreadCrumbs.astro';
+
+const breadcrumbs = [
+  { label: 'Beranda', href: '/id' },
+  { label: 'Harga' }
+];
+
+const pricingFAQs = [
+  {
+    question: "Apa saja yang termasuk dalam harga?",
+    answer: "Semua harga termasuk pengiriman end-to-end: pengumpulan requirements, pengembangan, testing, deployment, dokumentasi, dan pelatihan serah terima. Tanpa biaya tersembunyi atau biaya kejutan."
+  },
+  {
+    question: "Bagaimana cara pembayaran?",
+    answer: "Kami biasanya bekerja dengan 50% di muka dan 50% saat selesai untuk proyek di bawah Rp 50 juta. Untuk proyek lebih besar, kami bisa atur pembayaran berbasis milestone."
+  },
+  {
+    question: "Bisakah mulai dengan proyek kecil?",
+    answer: "Tentu! Banyak klien mulai dengan Dashboard Kickstart atau integrasi tunggal untuk menguji hubungan kerja kami sebelum berkomitmen pada proyek lebih besar."
+  },
+  {
+    question: "Bagaimana jika requirements berubah?",
+    answer: "Kami gunakan demo mingguan untuk memastikan kami membangun yang tepat. Penyesuaian minor sudah termasuk. Untuk perubahan scope signifikan, kami akan berikan change order yang transparan."
+  }
+];
+---
+
+<BaseLayout 
+  title="Harga - Tarif Berbasis Proyek yang Transparan | Revanza" 
+  description="Harga sederhana dan transparan untuk otomasi data, dashboard, dan pengembangan aplikasi web. Harga tetap, timeline jelas, tanpa kejutan."
+  canonical="https://revanza.vercel.app/id/harga/"
+>
+  <div class="mb-8">
+    <BreadCrumbs items={breadcrumbs} />
+  </div>
+  
+  <div class="text-center mb-12">
+    <h1 class="text-4xl font-bold text-gray-900 mb-4">Harga Sederhana dan Transparan</h1>
+    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+      Harga proyek tetap dengan deliverables yang jelas. Tanpa billing per jam, tanpa kejutan. 
+      Pilih paket atau mari buat solusi kustom untuk kebutuhan Anda.
+    </p>
+  </div>
+  
+  <PricingTable />
+  
+  <section class="mt-20 bg-blue-50 rounded-lg p-12">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Butuh solusi kustom?</h2>
+      <p class="text-gray-600 mb-8">
+        Setiap bisnis itu unik. Jika paket kami tidak sesuai kebutuhan Anda dengan sempurna, 
+        mari diskusikan solusi kustom yang disesuaikan dengan requirements spesifik Anda.
+      </p>
+      <a href="/id/kontak" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
+        Dapatkan penawaran kustom
+      </a>
+    </div>
+  </section>
+  
+  <section class="mt-20">
+    <FAQ faqs={pricingFAQs} />
+  </section>
+</BaseLayout>

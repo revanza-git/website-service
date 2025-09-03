@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CaseStudyCard from '@/components/CaseStudyCard.astro';
+import BreadCrumbs from '@/components/BreadCrumbs.astro';
+import { getCollection } from 'astro:content';
+
+const caseStudies = await getCollection('caseStudies');
+
+const breadcrumbs = [
+  { label: 'Home', href: '/en' },
+  { label: 'Case Studies' }
+];
+---
+
+<BaseLayout 
+  title="Case Studies - Real Results for Indonesian SMEs | Revanza" 
+  description="Explore our portfolio of successful data automation, dashboard, and system integration projects for Indonesian businesses."
+  canonical="https://revanza.vercel.app/en/case-studies/"
+>
+  <div class="mb-8">
+    <BreadCrumbs items={breadcrumbs} />
+  </div>
+  
+  <div class="text-center mb-12">
+    <h1 class="text-4xl font-bold text-gray-900 mb-4">Case Studies</h1>
+    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+      Real projects, real results. See how we've helped Indonesian businesses 
+      transform their operations with modern technology solutions.
+    </p>
+  </div>
+  
+  <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+    {caseStudies.map(study => (
+      <CaseStudyCard entry={study} locale="en" />
+    ))}
+  </div>
+  
+  <section class="mt-20 bg-gray-50 rounded-lg p-12 text-center">
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">Ready to be our next success story?</h2>
+    <p class="text-gray-600 mb-8">
+      Let's discuss how we can transform your business with modern technology.
+    </p>
+    <a href="/en/contact" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
+      Start your project
+    </a>
+  </section>
+</BaseLayout>

@@ -1,0 +1,244 @@
+---
+const url = new URL(Astro.request.url);
+const locale = url.pathname.startsWith('/id') ? 'id' : 'en';
+
+const labels = locale === 'en' ? {
+  title: "Let's discuss your project",
+  subtitle: "Fill out the form below and we'll get back to you within 24 hours",
+  name: 'Your name',
+  company: 'Company',
+  email: 'Email address',
+  problem: 'Describe your challenge',
+  deadline: 'Timeline',
+  budget: 'Budget range',
+  upload: 'Upload file (optional)',
+  uploadHelp: 'You can upload an Excel file or document to help us understand your needs',
+  submit: 'Send message',
+  submitting: 'Sending...',
+  success: 'Message sent successfully!',
+  error: 'Something went wrong. Please try again.',
+  deadlineOptions: [
+    { value: 'asap', label: 'ASAP' },
+    { value: '1-month', label: 'Within 1 month' },
+    { value: '2-3-months', label: '2-3 months' },
+    { value: '3-6-months', label: '3-6 months' },
+    { value: 'planning', label: 'Just planning' }
+  ],
+  budgetOptions: [
+    { value: '<15m', label: 'Below Rp 15 million' },
+    { value: '15-30m', label: 'Rp 15-30 million' },
+    { value: '30-50m', label: 'Rp 30-50 million' },
+    { value: '50-100m', label: 'Rp 50-100 million' },
+    { value: '>100m', label: 'Above Rp 100 million' }
+  ]
+} : {
+  title: "Mari diskusikan proyek Anda",
+  subtitle: "Isi formulir di bawah dan kami akan menghubungi Anda dalam 24 jam",
+  name: 'Nama Anda',
+  company: 'Perusahaan',
+  email: 'Alamat email',
+  problem: 'Jelaskan tantangan Anda',
+  deadline: 'Timeline',
+  budget: 'Kisaran budget',
+  upload: 'Upload file (opsional)',
+  uploadHelp: 'Anda bisa upload file Excel atau dokumen untuk membantu kami memahami kebutuhan Anda',
+  submit: 'Kirim pesan',
+  submitting: 'Mengirim...',
+  success: 'Pesan terkirim!',
+  error: 'Terjadi kesalahan. Silakan coba lagi.',
+  deadlineOptions: [
+    { value: 'asap', label: 'ASAP' },
+    { value: '1-month', label: 'Dalam 1 bulan' },
+    { value: '2-3-months', label: '2-3 bulan' },
+    { value: '3-6-months', label: '3-6 bulan' },
+    { value: 'planning', label: 'Masih perencanaan' }
+  ],
+  budgetOptions: [
+    { value: '<15m', label: 'Di bawah Rp 15 juta' },
+    { value: '15-30m', label: 'Rp 15-30 juta' },
+    { value: '30-50m', label: 'Rp 30-50 juta' },
+    { value: '50-100m', label: 'Rp 50-100 juta' },
+    { value: '>100m', label: 'Di atas Rp 100 juta' }
+  ]
+};
+---
+
+<section class="py-16">
+  <div class="max-w-2xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">{labels.title}</h2>
+      <p class="text-lg text-gray-600">{labels.subtitle}</p>
+    </div>
+    
+    <form id="contact-form" class="space-y-6">
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div>
+          <label for="name" class="block text-sm font-medium text-gray-700 mb-2">
+            {labels.name}
+          </label>
+          <input
+            type="text"
+            name="name"
+            id="name"
+            required
+            class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          />
+        </div>
+        
+        <div>
+          <label for="company" class="block text-sm font-medium text-gray-700 mb-2">
+            {labels.company}
+          </label>
+          <input
+            type="text"
+            name="company"
+            id="company"
+            required
+            class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          />
+        </div>
+      </div>
+      
+      <div>
+        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+          {labels.email}
+        </label>
+        <input
+          type="email"
+          name="email"
+          id="email"
+          required
+          class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+        />
+      </div>
+      
+      <div>
+        <label for="problem" class="block text-sm font-medium text-gray-700 mb-2">
+          {labels.problem}
+        </label>
+        <textarea
+          name="problem"
+          id="problem"
+          rows={4}
+          required
+          class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+        ></textarea>
+      </div>
+      
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div>
+          <label for="deadline" class="block text-sm font-medium text-gray-700 mb-2">
+            {labels.deadline}
+          </label>
+          <select
+            name="deadline"
+            id="deadline"
+            required
+            class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          >
+            <option value="">Select timeline</option>
+            {labels.deadlineOptions.map(option => (
+              <option value={option.value}>{option.label}</option>
+            ))}
+          </select>
+        </div>
+        
+        <div>
+          <label for="budget" class="block text-sm font-medium text-gray-700 mb-2">
+            {labels.budget}
+          </label>
+          <select
+            name="budget"
+            id="budget"
+            required
+            class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          >
+            <option value="">Select budget</option>
+            {labels.budgetOptions.map(option => (
+              <option value={option.value}>{option.label}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+      
+      <div>
+        <label for="upload" class="block text-sm font-medium text-gray-700 mb-2">
+          {labels.upload}
+        </label>
+        <input
+          type="file"
+          name="upload"
+          id="upload"
+          accept=".xlsx,.xls,.doc,.docx,.pdf"
+          class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+        />
+        <p class="mt-1 text-sm text-gray-500">{labels.uploadHelp}</p>
+      </div>
+      
+      <div>
+        <button
+          type="submit"
+          class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <span class="submit-text">{labels.submit}</span>
+          <span class="submitting-text hidden">{labels.submitting}</span>
+        </button>
+      </div>
+      
+      <div id="form-message" class="hidden rounded-md p-4">
+        <p class="text-sm"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script define:vars={{ labels }}>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('contact-form');
+    const messageDiv = document.getElementById('form-message');
+    const submitButton = form.querySelector('button[type="submit"]');
+    const submitText = form.querySelector('.submit-text');
+    const submittingText = form.querySelector('.submitting-text');
+    
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // Show loading state
+      submitButton.disabled = true;
+      submitText.classList.add('hidden');
+      submittingText.classList.remove('hidden');
+      messageDiv.classList.add('hidden');
+      
+      try {
+        const formData = new FormData(form);
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          body: formData
+        });
+        
+        const result = await response.json();
+        
+        if (result.ok) {
+          // Success
+          messageDiv.className = 'rounded-md p-4 bg-green-50 border border-green-200';
+          messageDiv.querySelector('p').textContent = labels.success;
+          messageDiv.classList.remove('hidden');
+          form.reset();
+        } else {
+          // Error
+          throw new Error(result.error || 'Failed to send message');
+        }
+      } catch (error) {
+        // Error
+        messageDiv.className = 'rounded-md p-4 bg-red-50 border border-red-200';
+        messageDiv.querySelector('p').textContent = labels.error;
+        messageDiv.classList.remove('hidden');
+      } finally {
+        // Reset button state
+        submitButton.disabled = false;
+        submitText.classList.remove('hidden');
+        submittingText.classList.add('hidden');
+      }
+    });
+  });
+</script>
