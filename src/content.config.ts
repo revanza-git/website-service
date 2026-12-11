@@ -1,7 +1,11 @@
-import { z, defineCollection } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
+// Content Layer collections (Astro 5+). Entry ids come from the file names, so they match the
+// slugs the legacy `type: 'content'` collections produced.
 const services = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.md', base: './src/content/services' }),
   schema: z.object({
     title: z.string(),
     hero: z.string().optional(),
@@ -15,7 +19,7 @@ const services = defineCollection({
 });
 
 const caseStudies = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.md', base: './src/content/caseStudies' }),
   schema: z.object({
     client: z.string(),
     industry: z.string(),
@@ -33,7 +37,7 @@ const caseStudies = defineCollection({
 });
 
 const guides = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.md', base: './src/content/guides' }),
   schema: z.object({
     title: z.string(),
     excerpt: z.string(),

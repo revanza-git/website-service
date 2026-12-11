@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BreadCrumbs from '@/components/BreadCrumbs.astro';
 import { generateArticleSchema } from '@/utils/seo';
@@ -7,7 +7,7 @@ import { generateArticleSchema } from '@/utils/seo';
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
   return guides.map(guide => ({
-    params: { slug: guide.slug },
+    params: { slug: guide.id },
     props: { guide }
   }));
 }
@@ -16,7 +16,7 @@ export const prerender = true;
 
 const { guide } = Astro.props;
 const { title, excerpt, date, readingTime, tags } = guide.data;
-const { Content } = await guide.render();
+const { Content } = await render(guide);
 
 const breadcrumbs = [
   { label: 'Beranda', href: '/id' },
@@ -27,7 +27,7 @@ const breadcrumbs = [
 const articleSchema = generateArticleSchema({
   title,
   description: excerpt,
-  url: `https://revanza.vercel.app/id/panduan/${guide.slug}/`,
+  url: `https://revanza.vercel.app/id/panduan/${guide.id}/`,
   datePublished: date.toISOString()
 });
 ---
@@ -35,7 +35,7 @@ const articleSchema = generateArticleSchema({
 <BaseLayout 
   title={`${title} | Revanza`}
   description={excerpt}
-  canonical={`https://revanza.vercel.app/id/panduan/${guide.slug}/`}
+  canonical={`https://revanza.vercel.app/id/panduan/${guide.id}/`}
   jsonLd={articleSchema}
 >
   <article class="max-w-4xl mx-auto">

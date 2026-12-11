@@ -4,7 +4,7 @@ A modern, bilingual (EN/ID) Astro.js website for a solo freelance agency special
 
 ## Tech Stack
 
-- **Astro 4** - Static site generator with server-side rendering
+- **Astro 7** - Static site generator with server-side rendering
 - **TypeScript** - Type safety throughout
 - **Tailwind CSS** - Utility-first styling
 - **Content Collections** - Type-safe content management
@@ -24,7 +24,7 @@ A modern, bilingual (EN/ID) Astro.js website for a solo freelance agency special
 
 ### Prerequisites
 
-- Node.js 18+ 
+- Node.js 22 (22.23.4 or newer; Astro 7 requires it)
 - npm or pnpm
 
 ### Installation

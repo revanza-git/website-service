@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BreadCrumbs from '@/components/BreadCrumbs.astro';
 import Testimonial from '@/components/Testimonial.astro';
@@ -7,7 +7,7 @@ import Testimonial from '@/components/Testimonial.astro';
 export async function getStaticPaths() {
   const caseStudies = await getCollection('caseStudies');
   return caseStudies.map(study => ({
-    params: { slug: study.slug },
+    params: { slug: study.id },
     props: { study }
   }));
 }
@@ -16,7 +16,7 @@ export const prerender = true;
 
 const { study } = Astro.props;
 const { client, industry, year, context, problem, solution, impact, timeline, stack, testimonial } = study.data;
-const { Content } = await study.render();
+const { Content } = await render(study);
 
 const breadcrumbs = [
   { label: 'Home', href: '/en' },
@@ -28,7 +28,7 @@ const breadcrumbs = [
 <BaseLayout 
   title={`${client} Case Study | Revanza`}
   description={problem}
-  canonical={`https://revanza.vercel.app/en/case-studies/${study.slug}/`}
+  canonical={`https://revanza.vercel.app/en/case-studies/${study.id}/`}
 >
   <div class="mb-8">
     <BreadCrumbs items={breadcrumbs} />

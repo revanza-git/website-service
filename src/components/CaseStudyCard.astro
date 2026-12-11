@@ -12,8 +12,8 @@ const { client, industry, year, problem, impact, thumb } = entry.data;
 const viewCaseLabel = locale === 'en' ? 'View case study' : 'Lihat studi kasus';
 
 const caseHref = locale === 'en' 
-  ? `/en/case-studies/${entry.slug}` 
-  : `/id/studi-kasus/${entry.slug}`;
+  ? `/en/case-studies/${entry.id}` 
+  : `/id/studi-kasus/${entry.id}`;
 ---
 
 <article class="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow">

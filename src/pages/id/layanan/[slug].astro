@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BreadCrumbs from '@/components/BreadCrumbs.astro';
 import FAQ from '@/components/FAQ.astro';
@@ -7,7 +7,7 @@ import FAQ from '@/components/FAQ.astro';
 export async function getStaticPaths() {
   const services = await getCollection('services');
   return services.map(service => ({
-    params: { slug: service.slug },
+    params: { slug: service.id },
     props: { service }
   }));
 }
@@ -16,7 +16,7 @@ export const prerender = true;
 
 const { service } = Astro.props;
 const { title, summary, deliverables, outcomes, timeline, price_from_idr, faqs } = service.data;
-const { Content } = await service.render();
+const { Content } = await render(service);
 
 const breadcrumbs = [
   { label: 'Beranda', href: '/id' },
@@ -37,7 +37,7 @@ const formatPrice = (price: number) => {
 <BaseLayout 
   title={`${title} | Revanza`}
   description={summary}
-  canonical={`https://revanza.vercel.app/id/layanan/${service.slug}/`}
+  canonical={`https://revanza.vercel.app/id/layanan/${service.id}/`}
 >
   <div class="mb-8">
     <BreadCrumbs items={breadcrumbs} />
